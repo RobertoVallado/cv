@@ -2,7 +2,7 @@
   import { browser } from '$app/environment';
   import { onMount } from 'svelte';
   import { page } from '$app/stores';
-  import { onNavigate } from '$app/navigation';
+  import { onNavigate, afterNavigate } from '$app/navigation';
 
   const SITE_URL = 'https://cv.robertovallado.dev';
 
@@ -29,6 +29,9 @@
       });
     });
   });
+
+  let navOpen = false;
+  afterNavigate(() => { navOpen = false; });
 
   let header: HTMLElement | null = null;
   let main: HTMLElement | null = null;
@@ -61,8 +64,8 @@
     : data.basics.headline;
 
   $: socials = [
-    { name: 'GitHub',   url: data.basics.url,     icon: 'fa-github',   color: '#1A43BF' },
-    { name: 'LinkedIn', url: data.basics.linkedin, icon: 'fa-linkedin', color: '#4A72C4' },
+    { name: 'GitHub',   url: data.basics.url,     icon: 'fa-github',   color: 'var(--text-color-bright)' },
+    { name: 'LinkedIn', url: data.basics.linkedin, icon: 'fa-linkedin', color: 'var(--primary)' },
   ].filter(s => s.url);
 
   $: headerLinks = socials.map(({ name, url }) => ({ name, url }));
@@ -85,6 +88,9 @@
     },
   });
 
+  // Editor-tab label for the current page, e.g. /experience -> experience.md
+  $: tabName = path === '/' ? 'resume.yml' : `${path.replace(/^\/|\/$/g, '')}.md`;
+
   $: navLinks = [
     { key: 'nav.intro',        url: '/intro',        icon: 'fa-address-card' },
     { key: 'nav.experience',   url: '/experience',   icon: 'fa-briefcase' },
@@ -99,8 +105,21 @@
 </svelte:head>
 
 <div class="app">
-  <aside>
-    <div class="aside-inner">
+  <aside class:open={navOpen}>
+    <div class="mobile-bar">
+      <a href="/" class="no-underline mobile-name">{data.basics.name}</a>
+      <button
+        class="menu-toggle"
+        aria-label="Menu"
+        aria-expanded={navOpen}
+        aria-controls="sidebar-panel"
+        on:click={() => (navOpen = !navOpen)}
+      >
+        <i class="fa-solid {navOpen ? 'fa-xmark' : 'fa-bars'}"></i>
+      </button>
+    </div>
+    <div class="aside-inner" id="sidebar-panel">
+      <p class="explorer-label">Explorer</p>
       <a href="/" class="no-underline"><h1>{data.basics.name}</h1></a>
       <p class="job-title">{headline}</p>
       <ul class="socials">
@@ -154,6 +173,10 @@
 
   <div class="content-wrapper">
     <header bind:this={header}>
+      <div class="tab active-tab" aria-hidden="true">
+        <i class="fa-regular fa-file-lines"></i>{tabName}
+      </div>
+      <div class="header-spacer"></div>
       <div class="nav-links">
         {#each headerLinks as { name, url }}
           <a class="no-underline" target="_blank" href={url}>{name}</a>
@@ -174,14 +197,24 @@
     <main bind:this={main}>
       <div class="page"><slot /></div>
     </main>
+
+    <footer class="statusbar">
+      <span><i class="fa-solid fa-code-branch"></i> main</span>
+      <span class="statusbar-right">
+        <span>{$locale.toUpperCase()}</span>
+        <span class="hide-sm">UTF-8</span>
+        <span class="hide-sm">Québec, QC</span>
+      </span>
+    </footer>
   </div>
 </div>
 
 <style lang="scss">
   .lang-switch {
     display: flex;
+    align-items: center;
     gap: 0.2rem;
-    margin-right: 1rem;
+    margin-right: 0.75rem;
   }
   .lang-btn {
     background: transparent;
@@ -200,9 +233,9 @@
       border-color: var(--primary);
     }
     &.active {
-      background: var(--primary-transparent);
-      border-color: var(--primary);
-      color: var(--primary);
+      background: var(--background-selected);
+      border-color: var(--primary-darker);
+      color: var(--text-color-bright);
     }
   }
 </style>

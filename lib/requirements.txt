@@ -2,3 +2,4 @@ jsonschema
 PyYAML
 jinja2
 colorama
+Pillow

@@ -1,4 +1,4 @@
-.PHONY: all install validate pdf pdf-en pdf-fr clean clean_tex web web_dev
+.PHONY: all install validate pdf pdf-en pdf-fr banner clean clean_tex web web_dev
 
 PYTHON     := $(shell which python3 2>/dev/null || which python)
 REQUIREMENTS := lib/requirements.txt
@@ -34,6 +34,10 @@ pdf-fr:
 	$(PYTHON) lib/generate.py --resume $(RESUME) --template $(TEMPLATE) --output $(OUTPUT_TEX) --lang fr
 	$(PYTHON) lib/compile.py  --input $(OUTPUT_TEX) --output $(OUTPUT_FR)
 	cp $(OUTPUT_FR) web/static/roberto-vallado-cv-fr.pdf
+
+# Social preview image (og:image) from resume.yml basics
+banner:
+	$(PYTHON) lib/make_banner.py
 
 # Clean everything
 clean: clean_tex
