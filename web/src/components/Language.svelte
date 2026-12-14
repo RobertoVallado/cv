@@ -21,7 +21,7 @@
     bash:           { name: 'Bash',          color: '4EAA25', icon: 'gnubash' },
     c:              { name: 'C',             color: 'A8B9CC', icon: 'c' },
     'c++':          { name: 'C++',           color: '00599C', icon: 'cplusplus' },
-    'c#':           { name: 'C#',            color: '9B59B6', icon: 'csharp' },
+    'c#':           { name: 'C#',            color: '9B59B6', icon: '' },
     coffeescript:   { name: 'CoffeeScript',  color: '6F4E37', icon: 'coffeescript' },
     css:            { name: 'CSS',           color: '1572B6', icon: 'css3' },
     d3:             { name: 'D3.js',         color: 'F9A03C', icon: 'd3dotjs' },
@@ -73,21 +73,45 @@
     vercel:         { name: 'Vercel',    color: 'AAAAAA', icon: 'vercel' },
     cloudflare:     { name: 'Cloudflare', color: 'F38020', icon: 'cloudflare' },
     aws:            { name: 'AWS',       color: 'FF9900', icon: 'amazonwebservices' },
-    azure:          { name: 'Azure',     color: '0089D6', icon: 'microsoftazure' },
+    azure:          { name: 'Azure',     color: '0089D6', icon: '' },
     gcp:            { name: 'GCP',       color: '4285F4', icon: 'googlecloud' },
 
     // Databases
     mysql:          { name: 'MySQL',        color: '4479A1', icon: 'mysql' },
-    mssql:          { name: 'MSSQL',        color: 'CC2927', icon: 'microsoftsqlserver' },
+    mssql:          { name: 'MSSQL',        color: 'CC2927', icon: '' },
     mongodb:        { name: 'MongoDB',      color: '47A248', icon: 'mongodb' },
     redis:          { name: 'Redis',        color: 'DC382D', icon: 'redis' },
     sqlite:         { name: 'SQLite',       color: '44A8E0', icon: 'sqlite' },
     postgresql:     { name: 'PostgreSQL',   color: '336791', icon: 'postgresql' },
     entityframework:{ name: 'Entity Framework', color: '512BD4', icon: 'dotnet' },
+    sqlserver:      { name: 'SQL Server',   color: 'CC2927', icon: '' },
+    'efcore/ef6':   { name: 'EF Core / EF6', color: '512BD4', icon: 'dotnet' },
+    't-sql&storedprocedures': { name: 'T-SQL & Stored Procedures', color: 'CC2927', icon: '' },
+    executionplans: { name: 'Execution Plans', color: 'CC2927', icon: '' },
+
+    // .NET platform
+    aspnetcore:     { name: 'ASP.NET Core', color: '512BD4', icon: 'dotnet' },
+    'netframework/wcf': { name: '.NET Framework / WCF', color: '512BD4', icon: 'dotnet' },
+    mediatr:        { name: 'MediatR',      color: '9B8AFB', icon: '' },
+    rabbitmq:       { name: 'RabbitMQ',     color: 'FF6600', icon: 'rabbitmq' },
+    blazorwebassembly: { name: 'Blazor WebAssembly', color: '9B8AFB', icon: 'blazor' },
+    telerikuiforblazor: { name: 'Telerik UI for Blazor', color: '5CE500', icon: '' },
+
+    // DevOps (Azure)
+    azuredevopspipelines: { name: 'Azure DevOps Pipelines', color: '3794FF', icon: '' },
+    azurekeyvault:  { name: 'Azure Key Vault', color: '3794FF', icon: '' },
+    gitversion:     { name: 'GitVersion',   color: 'F05032', icon: '' },
+
+    // Testing
+    xunit:          { name: 'xUnit',        color: '4EC9B0', icon: '' },
+    moq:            { name: 'Moq',          color: '4EC9B0', icon: '' },
+    testcontainers: { name: 'Testcontainers', color: '4EC9B0', icon: '' },
 
     // Security
-    burpsuite:      { name: 'Burp Suite',          color: 'FF6633', icon: '' },
+    burpsuite:      { name: 'Burp Suite',          color: 'FF6633', icon: 'burpsuite' },
     owasp:          { name: 'OWASP',               color: 'F3881D', icon: 'owasp' },
+    'sbom&dependencyscanning': { name: 'SBOM & Dependency Scanning', color: 'CE9178', icon: '' },
+    'keycloak/oidc': { name: 'Keycloak / OIDC',    color: '4D9FE0', icon: 'keycloak' },
     wireshark:      { name: 'Wireshark',           color: '1679A7', icon: 'wireshark' },
     hackthebox:     { name: 'Hack The Box',        color: '9FEF00', icon: 'hackthebox' },
     bugbounty:      { name: 'Bug Bounty',          color: '00C244', icon: '' },

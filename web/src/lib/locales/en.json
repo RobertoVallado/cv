@@ -11,16 +11,14 @@
     "view_source": "View CV source on GitHub"
   },
   "intro": {
-    "page_title": "Roberto Vallado | Full-Stack .NET Developer | Security & Infrastructure",
+    "page_title": "Roberto Vallado | Full-Stack .NET Developer | Application Security",
     "h1": "Intro",
-    "greeting": "Hola, I'm Roberto",
-    "tagline": "Full-stack .NET developer who builds things that are hard to break, and knows how to prove it.",
-    "p0": "I'm Roberto, a full-stack developer based in Québec with five years of production experience in C# / .NET and Angular. My foundation is shipping software that works: features, APIs, databases, deployment pipelines, the full delivery chain. What I bring on top of that is an understanding of the layers most developers treat as someone else's problem: security and infrastructure.",
-    "p1": "I actively hunt real-world vulnerabilities on Bugcrowd. Not because I want to pivot into security, but because nothing sharpens your instincts as a developer like understanding how systems get broken. It changes how you design an API endpoint, how you think about authentication flows, how you read a pull request. At SSM Innovation Centre I built an SBOM pipeline to proactively catch vulnerable dependencies, embedding security thinking directly into the delivery process.",
-    "p2": "On the infrastructure side, I've owned CI/CD pipelines, Docker deployments, and Terraform configurations in a lean team with no dedicated DevOps specialists. I'm currently working towards a CCNA, not to become a network engineer, but because understanding how packets move, how DNS resolves, and how TLS handshakes work closes the gap between writing code and understanding what can go wrong underneath it.",
-    "p3": "At SSM Innovation Centre I grew from a co-op developer to team lead: driving architecture decisions, mentoring four developers, and taking ownership of QA and DevOps responsibilities alongside regular feature delivery. I've also taught Web Applications and Business Applications Development at Sault College, which means I know how to explain complex technical decisions clearly and bring junior developers along.",
-    "p4": "I recently completed an AEC in Secure Application Development at Cégep Limoilou, adding formal cybersecurity foundations on top of my hands-on bug bounty research and daily development work. The combination is deliberate: I want to be the kind of developer who makes a team more resilient just by being on it.",
-    "p5": "If you're looking for a .NET developer who brings security awareness and infrastructure depth as a day-to-day reality, not as side interests, I'd like to talk. I'm looking for a role where quality and security are built in, not bolted on."
+    "greeting": "Hi, I'm Roberto",
+    "tagline": "Full-stack .NET developer. I build software that is secure by default and easy to maintain.",
+    "p0": "I've spent five years shipping production software in C#, ASP.NET Core, Blazor, Angular and SQL Server, from the features to the pipelines that deploy them. Today I work on a .NET 9 microservice platform at a dental manufacturing company (Blazor apps, shared NuGet packages, RabbitMQ events, Keycloak, Azure DevOps), alongside a legacy .NET Framework / WCF system that still runs part of the business.",
+    "p1": "Most of my impact comes from work the whole team depends on. When the same problem shows up in several apps, I look for the shared cause and fix it once, in the shared library or the pipeline, then measure the result and write it down so others can repeat it. That is how a slow query lost 99% of its table reads, and how 27 repositories ended up with build numbers that always go up.",
+    "p2": "Security is part of the job, not a side interest. I enforce permissions on the server, give each service only the access it needs, and keep track of what our dependencies pull in. At SSM Innovation Centre I built an SBOM pipeline and audit trails for compliance. I report vulnerabilities on Bugcrowd, hold an AEC in Secure Application Development from Cégep Limoilou, and am working toward the CCNA.",
+    "p3": "At SSM I also led the team's technical direction: architecture decisions, code standards and delivery across concurrent projects, mentoring four developers, and owning CI/CD and testing with no dedicated QA or DevOps staff. Before that I taught web and business application development at Sault College. Based in Québec City; I work in English, French, Spanish and Portuguese."
   },
   "experience": {
     "page_title": "Roberto Vallado | CV | Experience",
@@ -31,21 +29,39 @@
   "skills": {
     "page_title": "Roberto Vallado | CV | Skills",
     "h1": "Skills",
-    "intro": "Technologies I work with day-to-day, along with the soft skills I bring to a team.",
-    "soft_title": "Soft Skills",
+    "intro": "The stack I use day to day, current work first, and how I work with a team.",
+    "soft_title": "Working style",
     "note": "References are available upon request and can speak to both technical ability and team collaboration. For a full view of my work, visit my",
     "github": "GitHub profile",
     "soft": [
-      { "skill": "Security-first mindset", "desc": "Bug bounty background means I think about edge cases, trust boundaries and resilience, not just feature delivery." },
-      { "skill": "Technical mentorship", "desc": "Hands-on experience guiding junior developers at SSM Innovation Centre, helping them resolve challenges and grow their skills." },
-      { "skill": "Clear communication", "desc": "Comfortable communicating technical decisions to both developers and non-technical stakeholders, in four languages." },
-      { "skill": "Agile & collaborative", "desc": "Experienced working within Agile teams, participating in sprint planning, code reviews and knowledge-transfer sessions." },
-      { "skill": "Problem solving", "desc": "Track record of autonomously analyzing and resolving complex technical issues across the full stack." },
-      { "skill": "Adaptability", "desc": "Quick to pick up new tools and environments, from teaching web applications to researching security vulnerabilities." }
+      {
+        "skill": "Fix it once",
+        "desc": "I look for the shared cause and fix it in the shared library or pipeline, so every app and every team gets the fix."
+      },
+      {
+        "skill": "Measure, don't guess",
+        "desc": "Execution plans, profiling and before/after numbers decide what changes, and prove that it worked."
+      },
+      {
+        "skill": "Secure by default",
+        "desc": "Server-side permission checks, least privilege per service, and dependencies I can account for."
+      },
+      {
+        "skill": "Mentorship and reviews",
+        "desc": "Mentored four developers through code reviews and pairing; write the documentation and playbooks the team reuses."
+      },
+      {
+        "skill": "Clear communication",
+        "desc": "Raise risks early to the people who own them, and explain technical trade-offs to developers and non-technical stakeholders, in four languages."
+      },
+      {
+        "skill": "Safe, reversible change",
+        "desc": "Pilot first, hidden rollouts, new modules running side by side with legacy ones until production proves them."
+      }
     ]
   },
   "achievements": {
-    "page_title": "Roberto Vallado | Achievements | .NET Developer · Security · Infrastructure",
+    "page_title": "Roberto Vallado | Achievements | Full-Stack .NET Developer · Application Security",
     "h2": "Achievements",
     "highlights": "Highlights",
     "awards": "Awards",
@@ -54,19 +70,32 @@
     "or": "or",
     "contact": "get in touch",
     "stats": [
-      { "stat": "Active bug bounty researcher on Bugcrowd: identified and responsibly disclosed real-world vulnerabilities in REST APIs and web applications", "source": "https://bugcrowd.com" },
-      { "stat": "Technical lead at SSM Innovation Centre: driving architectural decisions, CI/CD pipelines, code quality and developer growth across C# / .NET projects", "source": "" },
-      { "stat": "Built an SBOM pipeline at SSM Innovation Centre to continuously audit third-party dependencies and surface vulnerable packages before they reached production", "source": "" },
-      { "stat": "Former instructor at Sault College: designed and delivered Web Applications and Business Applications Development curriculum to cohorts of 30–35 students", "source": "" },
-      { "stat": "Computer Programming diploma graduate, 3.8 GPA, with two academic excellence awards from Sault College", "source": "" },
-      { "stat": "Fluent in four languages (English, French, Portuguese and Spanish), enabling seamless collaboration across Canada, the US and Latin America", "source": "" },
-      { "stat": "Completed an AEC in Secure Application Development at Cégep Limoilou (April 2026), building formal cybersecurity foundations alongside active bug bounty research", "source": "" }
+      {
+        "stat": "Built dependency security into delivery at two employers: an SBOM pipeline that flagged vulnerable packages before release, and the remediation of a critical transitive CVE",
+        "source": ""
+      },
+      {
+        "stat": "Cut a slow production query's table reads by 99% and made its page twice as fast, working from SQL Server execution plans",
+        "source": ""
+      },
+      {
+        "stat": "Standardized versioning across 27 repositories' Azure DevOps pipelines, with always-increasing build numbers and NuGet-safe package versions",
+        "source": ""
+      },
+      {
+        "stat": "Led technical direction for the development team at SSM Innovation Centre, covering architecture, code standards and CI/CD, and mentored four developers",
+        "source": ""
+      },
+      {
+        "stat": "Active Bugcrowd researcher, with vulnerabilities reported in production web apps and APIs",
+        "source": "https://bugcrowd.com"
+      },
+      {
+        "stat": "AEC in Secure Application Development, Cégep Limoilou (2026)",
+        "source": ""
+      }
     ],
-    "awards_list": [
-      { "award": "ADnet Award in Memory of Wilfred Lefresne (2022)", "issuer": "Sault College" },
-      { "award": "President's Academic Excellence Scholarship (2021)", "issuer": "Sault College" },
-      { "award": "ADnet Award in Memory of Wilfred Lefresne (2021)", "issuer": "Sault College" }
-    ]
+    "awards_list": []
   },
   "home": {
     "education": "Education",
@@ -78,58 +107,46 @@
   "contact": {
     "page_title": "Roberto Vallado | CV | Contact",
     "h1": "Contact",
-    "intro": "If you're looking for a .NET developer who brings security awareness and infrastructure depth to the table, I'd love to hear from you.",
+    "intro": "Happy to talk .NET, application security and platform work.",
     "email_label": "The best way to reach me is by email:",
     "reveal": "Reveal email address",
-    "thanks": "Thank you for stopping by. I hope to hear from you!",
+    "thanks": "Thanks for stopping by.",
     "learn_more": "You can learn more about me on the",
     "intro_page": "intro",
     "browse": "page, or browse the",
     "skills_page": "skills",
     "experience_page": "experience",
     "achievements_page": "achievements",
-    "fit": "pages to see if I'm a good fit.",
+    "fit": "pages.",
     "pdf": "A PDF version of my CV can be downloaded",
     "here": "here",
     "also_on": "I'm also on",
     "and": "and",
-    "ideal_role": "To see what kind of role I'm looking for, visit the",
-    "ideal_role_page": "ideal role",
+    "ideal_role": "For how I approach the work, see the",
+    "ideal_role_page": "how I work",
     "ideal_role_end": "page.",
     "references": "References are available upon request."
   },
   "ideal_role": {
-    "page_title": "Roberto Vallado | CV | Ideal Role",
-    "h1": "What I'm looking for",
-    "p0": "I'm looking for a role where I can contribute meaningfully: writing solid, maintainable code while applying a security-conscious perspective that helps the team build more resilient software.",
-    "p1": "I enjoy working in environments where quality matters, collaboration is the norm, and there's room to grow technically while also having a positive impact on the people around me.",
-    "p2": "Mentoring junior developers and sharing knowledge are things I genuinely enjoy, not just responsibilities I take on out of obligation.",
-    "values_title": "Values",
-    "values_sub": "I'm looking for a team and company that shares these principles",
-    "req_title": "Parameters",
-    "req_sub": "I'm flexible, but ideally working within these parameters",
-    "why_title": "Why me?",
-    "why_text": "I bring five years of production .NET and Angular experience, security and infrastructure depth that most developers don't have, and leadership experience from acting as team lead at SSM Innovation Centre. You can learn more on the",
-    "why_intro": "intro",
-    "why_mid": "page, see the evidence in my",
-    "why_achievements": "achievements",
-    "why_end": "or just",
-    "why_contact": "get in touch",
+    "page_title": "Roberto Vallado | CV | How I work",
+    "h1": "How I work",
+    "p0": "The pattern across my work: I don't stop at the ticket. I find the shared cause, fix it once for every app, measure the result and write it down so the team can repeat it.",
+    "p1": "The same principles hold whether I'm in a .NET 9 microservice or a fifteen-year-old WebForms page.",
+    "values_title": "Principles",
+    "values_sub": "What I keep choosing, on every team",
     "values": [
-      "Prioritizes code quality, maintainability and security",
-      "Invests in team growth and knowledge sharing",
-      "Builds products that have a real impact on users or the community",
-      "Embraces continuous learning and technical improvement",
-      "Values diversity, inclusion and respectful collaboration",
-      "Open to iterating and improving processes over time"
+      "Fix it at the right level: once, in the shared library or pipeline, never app by app.",
+      "Measure, don't guess: execution plans, profiling and before/after numbers.",
+      "Defense in depth: client checks are for UX, the API checks again.",
+      "Least privilege: one database and message-bus login per app, one secret store per app and environment.",
+      "Safe change order: rotate first, clean up last, and hold back a change that would break versioning downstream.",
+      "Reversible rollouts: pilot first, hidden entry points, new modules side by side with legacy ones."
     ],
-    "requirements": [
-      { "lbl": "Location", "desc": "Québec City or remote-friendly; open to hybrid arrangements" },
-      { "lbl": "Contract Type", "desc": "Permanent, full-time" },
-      { "lbl": "Seniority", "desc": "Intermediate to Senior Developer, ideally with team lead or technical ownership opportunities" },
-      { "lbl": "Discipline", "desc": "Full-stack development, with a preference for .NET / C# backends and modern frontends (Angular, TypeScript)" },
-      { "lbl": "Industry", "desc": "Open to a variety of sectors, especially public services, civic tech, fintech or security-focused products" },
-      { "lbl": "Comp", "desc": "Competitive and commensurate with experience; flexible for the right opportunity" }
-    ]
+    "more": "Background is on the",
+    "more_intro": "intro",
+    "more_mid": "page and results on the",
+    "more_achievements": "achievements",
+    "more_end": "page. Or just",
+    "more_contact": "get in touch"
   }
 }

@@ -1,7 +1,7 @@
 basics:
   name: Roberto Vallado
-  headline: Full-Stack .NET Developer · Security & Infrastructure · Bug Bounty Researcher
-  headline-fr: Développeur Full-Stack .NET · Sécurité & Infrastructure · Chercheur Bug Bounty
+  headline: Full-Stack .NET Developer · Application Security
+  headline-fr: Développeur Full-Stack .NET · Sécurité applicative
   email: contact@robertovallado.dev
   url: https://github.com/RobertoVallado
   linkedin: https://www.linkedin.com/in/roberto-vallado/
@@ -9,31 +9,21 @@ basics:
     address: Québec, QC, Canada
 
 personal-statement: |
-  Full-stack .NET developer with five years of production experience in C# / .NET and
-  Angular. The foundation is shipping software that works: features, APIs, databases,
-  deployment pipelines, the full delivery chain. What I bring on top is the layer most
-  developers treat as someone else's problem: a genuine understanding of how software
-  breaks and how to build it so it doesn't. I hunt real vulnerabilities on Bugcrowd,
-  built an SBOM pipeline to catch vulnerable dependencies before they reach production,
-  and am working towards a CCNA to close the gap between writing code and
-  understanding what can go wrong underneath it. Most recently team lead: drove
-  architecture decisions, mentored four developers, and owned QA and DevOps in a lean
-  team with no dedicated specialists. Former instructor. Fluent in English, French,
-  Portuguese and Spanish.
+  Full-stack .NET developer with five years of production experience in C#, ASP.NET Core,
+  Blazor, Angular and SQL Server. I build software that is secure by default and easy to
+  maintain: clean pipelines, dependencies I can account for, and fixes made once for every
+  team. Currently on a .NET 9 microservice platform at a dental manufacturing company;
+  previously led technical direction for the development team at SSM Innovation Centre.
+  Active bug bounty researcher. Fluent in English, French, Spanish and Portuguese.
 
 personal-statement-fr: |
-  Développeur full-stack .NET avec cinq ans d'expérience en production en C# / .NET
-  et Angular. La base, c'est livrer des logiciels qui fonctionnent : fonctionnalités,
-  API, bases de données, pipelines de déploiement, la chaîne complète. Ce que j'apporte
-  en plus, c'est la couche que la plupart des développeurs délèguent à d'autres : une
-  compréhension réelle de la façon dont les logiciels se font compromettre et comment
-  les construire pour résister. Je chasse des vulnérabilités réelles sur Bugcrowd, j'ai
-  mis en place un pipeline SBOM pour détecter les dépendances vulnérables avant la mise
-  en production, et je prépare le CCNA pour combler l'écart entre écrire du
-  code et comprendre ce qui peut mal tourner en dessous. Lead technique récemment :
-  décisions d'architecture, mentorat de quatre développeurs, prise en charge de QA et
-  DevOps dans une équipe légère sans spécialistes dédiés. Ancien instructeur. Maîtrise
-  de l'anglais, du français, du portugais et de l'espagnol.
+  Développeur full-stack .NET, cinq ans d'expérience en production avec C#, ASP.NET Core,
+  Blazor, Angular et SQL Server. Je conçois des logiciels sécuritaires par défaut et faciles
+  à maintenir : pipelines propres, dépendances maîtrisées et correctifs faits une fois pour
+  toutes les équipes. Actuellement sur une plateforme de microservices .NET 9 chez un
+  fabricant dentaire ; auparavant responsable de la direction technique de l'équipe de
+  développement chez SSM Innovation Centre. Chercheur bug bounty actif. Anglais, français,
+  espagnol et portugais.
 
 extra-links:
   work_history:
@@ -63,25 +53,50 @@ education:
   studyType: Ontario Diploma
   startDate: ''
   endDate: '2022-04'
-  score: 'Overall GPA 3.8'
+  score: ''
 
 work:
+- name: Dental manufacturing company
+  position: Full-Stack Web Developer (.NET)
+  position-fr: Développeur Web Full Stack (.NET)
+  startDate: 2026-09
+  endDate: Present
+  highlights:
+  - Deliver features end to end on a .NET 9 microservice platform (ASP.NET Core, Blazor
+    WebAssembly, MediatR, EF Core, SQL Server, RabbitMQ) and a legacy .NET Framework 4.8 /
+    WCF ordering system.
+  - Standardized versioning across 27 repositories' Azure DevOps pipelines (GitVersion,
+    always-increasing build numbers, NuGet-safe package versions).
+  - Rewrote a slow list query from its execution plans, cutting table reads by 99% and
+    making the page twice as fast.
+  - Remediated vulnerable dependencies across the platform, including a critical
+    transitive CVE.
+  - Wrote the system documentation the team onboards with, a map of 43 repositories and an
+    end-to-end system guide.
+  highlights-fr:
+  - Livraison de fonctionnalités de bout en bout sur une plateforme de microservices .NET 9
+    (ASP.NET Core, Blazor WebAssembly, MediatR, EF Core, SQL Server, RabbitMQ) et sur un
+    système de commandes patrimonial .NET Framework 4.8 / WCF.
+  - Standardisation du versionnage dans les pipelines Azure DevOps de 27 dépôts
+    (GitVersion, numéros de build toujours croissants, versions de paquets NuGet sûres).
+  - Réécriture d'une requête lente à partir de ses plans d'exécution, avec 99 % de lectures
+    de tables en moins et une page deux fois plus rapide.
+  - Correction des dépendances vulnérables de la plateforme, dont une CVE critique
+    transitive.
+  - Rédaction de la documentation système utilisée pour l'intégration de l'équipe, avec une
+    carte de 43 dépôts et un guide complet du système.
+
 - name: Bugcrowd
   position: Freelance Security Researcher
   position-fr: Chercheur en Sécurité Indépendant
   startDate: 2023-07
   endDate: Present
   highlights:
-  - Hunt for vulnerabilities in web apps and REST APIs using OWASP methods,
+  - Find and report vulnerabilities in web apps and REST APIs using OWASP methodology,
     manual testing and custom tooling.
-  - Found and reported several real-world security vulnerabilities with clear,
-    reproducible write-ups that helped teams fix them quickly.
   highlights-fr:
-  - Recherche de vulnérabilités dans les applications web et les API REST via
-    les méthodes OWASP, les tests manuels et des outils personnalisés.
-  - Trouvé et rapporté plusieurs vulnérabilités réelles avec des write-ups
-    clairs et reproductibles pour aider les équipes à les corriger rapidement.
-
+  - Recherche et signalement de vulnérabilités dans des applications web et des API REST
+    (méthodologie OWASP, tests manuels, outils maison).
 
 - name: SSM Innovation Centre
   position: Intermediate Software Developer
@@ -89,46 +104,23 @@ work:
   startDate: 2023-06
   endDate: 2026-06
   highlights:
-  - Led technical direction for the development team, owning architecture decisions,
-    code quality standards and delivery across multiple active projects.
-  - Mentored a team of 4 developers, including a summer student, through code reviews,
-    pair programming and one-on-ones.
-  - Reduced xUnit integration test run times by 20% in CI/CD pipelines, shortening
-    feedback loops and improving throughput for the whole team.
-  - Built and owned an SBOM pipeline to continuously audit all third-party library
-    dependencies, surfacing vulnerable packages before they reached production and
-    reducing supply-chain risk across our projects.
-  - Designed and implemented custom ASP.NET Core middleware and built attribute-driven
-    audit tables to automatically capture and persist security-relevant user actions
-    across multiple services, improving traceability and supporting compliance requirements.
-  - Wrote and optimized complex MSSQL stored procedures and views to encapsulate
-    business logic and support reporting requirements, reducing ad-hoc query complexity
-    in the application layer and improving data access performance across services.
-  - Filled QA and DevOps gaps in a lean team with no dedicated specialists, taking
-    ownership of test strategy, CI/CD configuration and deployment pipelines alongside
-    regular feature delivery, gaining hands-on breadth across the full stack.
+  - Led technical direction for the team, covering architecture decisions, code standards
+    and delivery across concurrent projects, and mentored four developers.
+  - Built an SBOM pipeline that audited every third-party dependency and flagged vulnerable
+    packages before release.
+  - Designed ASP.NET Core middleware and attribute-driven audit tables that record
+    security-relevant user actions across services.
+  - Owned CI/CD and test strategy without dedicated QA or DevOps staff, and cut xUnit
+    integration test time by 20%.
   highlights-fr:
-  - Pilotage de la direction technique de l'équipe, avec responsabilité sur les
-    décisions d'architecture, les standards de qualité et les livraisons sur plusieurs
-    projets actifs.
-  - Encadrement d'une équipe de 4 développeurs, dont un étudiant en stage d'été,
-    via des revues de code, du pair programming et des rencontres individuelles.
-  - Réduction de 20% du temps d'exécution des tests d'intégration xUnit dans les
-    pipelines CI/CD, améliorant la cadence et le feedback de toute l'équipe.
-  - Mise en place et gestion d'un pipeline SBOM pour auditer en continu toutes les
-    dépendances tierces, identifiant les paquets vulnérables avant leur mise en
-    production et réduisant les risques liés à la chaîne d'approvisionnement.
-  - Conception et mise en place de middlewares ASP.NET Core personnalisés et de tables
-    d'audit pilotées par attributs pour capturer et persister automatiquement les actions
-    sensibles des utilisateurs à travers plusieurs services, améliorant la traçabilité
-    et répondant aux exigences de conformité.
-  - Rédaction et optimisation de procédures stockées et vues MSSQL complexes pour
-    encapsuler la logique métier et répondre aux besoins de reporting, réduisant la
-    complexité des requêtes ad hoc dans la couche applicative et améliorant les
-    performances d'accès aux données entre les services.
-  - Prise en charge des rôles QA et DevOps dans une équipe légère sans spécialistes
-    dédiés, avec responsabilité de la stratégie de tests, de la configuration CI/CD
-    et des déploiements en parallèle du développement de fonctionnalités.
+  - Direction technique de l'équipe (décisions d'architecture, normes de code et livraison
+    sur plusieurs projets en parallèle) et mentorat de quatre développeurs.
+  - Mise en place d'un pipeline SBOM qui audite toutes les dépendances tierces et signale
+    les paquets vulnérables avant la mise en production.
+  - Conception de middlewares ASP.NET Core et de tables d'audit pilotées par attributs qui
+    tracent les actions sensibles des utilisateurs entre les services.
+  - Responsable du CI/CD et de la stratégie de tests sans équipe QA ni DevOps dédiée, avec
+    un temps des tests d'intégration xUnit réduit de 20 %.
 
 - name: Sault College
   position: Web Applications & Business Applications Instructor
@@ -136,156 +128,86 @@ work:
   startDate: 2023-09
   endDate: 2024-06
   highlights:
-  - Designed and taught Web Applications and Business Applications Development
-    courses to cohorts of 30–35 students.
-  - Kept strong completion rates by adapting to different learning styles
-    and backgrounds.
-  - Regularly updated course content to keep it current with industry tools
-    and practices.
+  - Designed and taught Web and Business Applications Development courses to cohorts of
+    30–35 students.
   highlights-fr:
-  - Conception et enseignement des cours de développement d'applications web
-    et d'affaires à des cohortes de 30–35 étudiants.
-  - Maintien de bons taux de complétion en adaptant l'enseignement aux
-    différents styles d'apprentissage.
-  - Mise à jour régulière du contenu des cours pour rester en phase avec les
-    outils et pratiques actuels.
+  - Conception et enseignement des cours de développement d'applications web et d'affaires
+    (cohortes de 30 à 35 étudiants).
 
 - name: SSM Innovation Centre
-  position: Jr Programmer
+  position: Junior Programmer
   position-fr: Programmeur junior
   startDate: 2022-01
   endDate: 2023-06
   highlights:
-  - Ramped up on a complex C# / .NET codebase and was contributing
-    features and fixes within the first few weeks.
-  - Diagnosed and extended complex MSSQL stored procedures and views, tracing
-    data issues across multiple tables and service layers.
-  - Solved complex technical problems independently, drawing on solid knowledge
-    of algorithms, data structures and debugging.
+  - Delivered features and fixes in a large C# / .NET, Angular and MSSQL codebase; joined
+    as a co-op student in 2021 and was promoted twice.
   highlights-fr:
-  - Prise en main rapide d'une base de code C# / .NET complexe, avec des
-    contributions aux fonctionnalités et corrections dès les premières semaines.
-  - Diagnostic et extension de procédures stockées et vues MSSQL complexes,
-    avec traçage des problèmes de données à travers plusieurs tables et couches
-    de services.
-  - Résolution autonome de problèmes techniques complexes grâce à une bonne
-    maîtrise des algorithmes, structures de données et débogage.
-
-- name: Sault College
-  position: Computer Programming Tutor
-  position-fr: Tuteur en programmation informatique
-  startDate: 2021-09
-  endDate: 2022-04
-  highlights:
-  - Tutored Computer Programming students one-on-one and in small groups,
-    helping them fill knowledge gaps and improve their grades.
-  - Identified each student's gaps and tailored sessions accordingly.
-  - Built good relationships with students and faculty, and helped keep
-    at-risk students engaged and on track.
-  highlights-fr:
-  - Tutorat individuel et en petits groupes pour les étudiants en programmation,
-    pour combler les lacunes et améliorer les résultats scolaires.
-  - Identification des difficultés de chaque étudiant et adaptation de
-    l'aide apportée.
-  - Bonnes relations établies avec les étudiants et le corps professoral,
-    avec un suivi des étudiants à risque.
-  extra_space: true
-
-- name: SSM Innovation Centre
-  position: Jr Software Developer (Co-op)
-  position-fr: Développeur logiciel junior (stage coopératif)
-  startDate: 2021-04
-  endDate: 2021-09
-  highlights:
-  - Built production-ready features in C# and Angular from early on
-    in the placement.
-  - Jumped into code reviews and QA processes from day one.
-  highlights-fr:
-  - Développement de fonctionnalités prêtes pour la production en C# et
-    Angular dès le début du stage.
-  - Participation aux revues de code et aux processus d'AQ dès le premier jour.
+  - Développement de fonctionnalités et de correctifs dans une large base de code C# /
+    .NET, Angular et MSSQL ; arrivé comme stagiaire en 2021, deux promotions.
 
 skills:
 - name: Backend
   keywords:
   - C#
-  - .NET
-  - Python
-  - Python Automation
+  - ASP.NET Core
+  - .NET Framework / WCF
+  - MediatR
   - REST APIs
-  - Node.js
+  - RabbitMQ
+  - Python
 - name: Frontend
   keywords:
+  - Blazor WebAssembly
+  - Telerik UI for Blazor
   - Angular
-  - React
-  - Next.js
   - TypeScript
-- name: Databases
+- name: Data
   keywords:
-  - MSSQL
-  - Stored Procedures & Views
-  - PostgreSQL
-  - MySQL
-  - Entity Framework
-- name: DevOps & Tools
+  - SQL Server
+  - T-SQL & Stored Procedures
+  - Execution Plans
+  - EF Core / EF6
+- name: DevOps & Cloud
   keywords:
+  - Azure DevOps Pipelines
+  - Azure Key Vault
   - Docker
-  - Terraform
-  - GitHub Actions
   - Git
+  - GitVersion
   - Linux
-  - Azure
 - name: Security
   keywords:
-  - Bug Bounty
-  - Vulnerability Research
-  - Penetration Testing
   - OWASP
   - Burp Suite
-  - SBOM
-  - CCNA (in progress)
+  - SBOM & Dependency Scanning
+  - Keycloak / OIDC
+  - Bug Bounty
+- name: Testing
+  keywords:
+  - xUnit
+  - Moq
+  - Testcontainers
 
 achievements:
-  - text: Designed and implemented an SBOM pipeline at SSM Innovation Centre to
-      proactively identify and remediate vulnerable third-party libraries, embedding
-      supply-chain security into the team's delivery process before it became
-      an industry mandate.
-    text-fr: Conception et mise en œuvre d'un pipeline SBOM au SSM Innovation Centre
-      pour identifier et corriger proactivement les bibliothèques tierces vulnérables,
-      intégrant la sécurité de la chaîne d'approvisionnement dans le processus de
-      livraison de l'équipe.
-  - text: Active bug bounty researcher on Bugcrowd, finding and reporting real-world
-      security vulnerabilities in REST APIs and web apps.
-    text-fr: Chercheur en sécurité actif sur Bugcrowd, identification et divulgation
-      responsable de vulnérabilités réelles dans des API REST et des applications web.
+  - text: Built dependency security into delivery at two employers, with an SBOM pipeline
+      that flagged vulnerable packages before release and the remediation of a critical
+      transitive CVE.
+    text-fr: Intégration de la sécurité des dépendances à la livraison chez deux employeurs,
+      avec un pipeline SBOM qui signale les paquets vulnérables avant la mise en production
+      et la correction d'une CVE critique transitive.
+  - text: Cut a slow production query's table reads by 99% and made its page twice as fast,
+      working from SQL Server execution plans.
+    text-fr: Réduction de 99 % des lectures de tables d'une requête lente en production, pour
+      une page deux fois plus rapide, à partir des plans d'exécution SQL Server.
+  - text: Active Bugcrowd researcher, with vulnerabilities reported in production web apps
+      and APIs.
+    text-fr: Chercheur actif sur Bugcrowd, avec des vulnérabilités signalées dans des
+      applications web et des API en production.
     source: 'https://bugcrowd.com'
-  - text: Completed a Secure Application Development AEC at Cégep Limoilou in April 2026,
-      building formal cybersecurity foundations alongside active bug bounty research.
-    text-fr: AEC en développement d'applications sécuritaires complétée au Cégep Limoilou
-      en avril 2026, en parallèle de recherches actives en bug bounty.
-  - text: Returned to teach at Sault College just a year after graduating from the same
-      program, designing and delivering Web Applications and Business Applications courses.
-    text-fr: Revenu enseigner au Collège Sault un an seulement après y avoir obtenu son
-      diplôme, en concevant et dispensant des cours de développement d'applications.
-  - text: Graduated with a 3.8 GPA from Sault College Computer Programming Diploma.
-    text-fr: Diplômé avec une moyenne de 3,8 du programme en programmation informatique du Collège Sault.
-  - text: Fluent in English, French, Portuguese and Spanish, able to work across Canada,
-      the US and Latin America without a language barrier.
-    text-fr: Maîtrise de l'anglais, du français, du portugais et de l'espagnol, avec une
-      capacité à travailler au Canada, aux États-Unis et en Amérique latine sans barrière linguistique.
+  - text: AEC in Secure Application Development, Cégep Limoilou (2026).
+    text-fr: AEC en développement d'applications sécuritaires, Cégep Limoilou (2026).
 
-awards:
-- title: ADnet Award in Memory of Wilfred Lefresne (2022)
-  summary: Awarded by ADnet (Algoma District Community Network) to Information Technology students demonstrating volunteerism, leadership, and innovation.
-  summary-fr: Décerné par ADnet (Algoma District Community Network) aux étudiants en technologies de l'information faisant preuve de bénévolat, de leadership et d'innovation.
-  source: ''
-- title: President's Academic Excellence Scholarship (2021)
-  summary: Awarded by Sault College for outstanding academic performance.
-  summary-fr: Décerné par le Collège Sault pour des performances académiques exceptionnelles.
-  source: ''
-- title: ADnet Award in Memory of Wilfred Lefresne (2021)
-  summary: Awarded by ADnet (Algoma District Community Network) to Information Technology students demonstrating volunteerism, leadership, and innovation.
-  summary-fr: Décerné par ADnet (Algoma District Community Network) aux étudiants en technologies de l'information faisant preuve de bénévolat, de leadership et d'innovation.
-  source: ''
+awards: []
 
 projects: []

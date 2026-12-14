@@ -30,7 +30,7 @@ COMMENT = "#6a9955"
 FOCUS = "#007fd4"
 
 # Short stack line shown under the headline
-STACK = ["C# / .NET", "Angular", "TypeScript", "Python"]
+STACK = ["C#", "ASP.NET Core", "Blazor", "Angular", "SQL Server"]
 SITE = "cv.robertovallado.dev"
 
 W, H = 1200, 630

@@ -10,7 +10,7 @@
 
 <svelte:head>
   <title>{$t('achievements.page_title')}</title>
-  <meta name="description" content="Awards, certifications, and professional highlights of Roberto Vallado — developer, security researcher, and SEO consultant. Recognised achievements in software and cybersecurity.">
+  <meta name="description" content="Professional highlights of Roberto Vallado, full-stack .NET developer focused on application security: dependency security, performance, CI/CD and bug bounty research.">
 </svelte:head>
 
 <h2>{$t('achievements.h2')}</h2>
@@ -29,6 +29,7 @@
   {/each}
 </ul>
 
+{#if awardsList?.length}
 <hr>
 
 <h3>{$t('achievements.awards')}</h3>
@@ -37,6 +38,7 @@
     <li>{award} — <span class="issuer">{issuer}</span></li>
   {/each}
 </ul>
+{/if}
 
 <hr>
 

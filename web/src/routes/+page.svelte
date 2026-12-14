@@ -21,7 +21,7 @@
 
 <svelte:head>
 	<title>Roberto Vallado | CV</title>
-	<meta name="description" content="CV of Roberto Vallado — Full-Stack Developer &amp; Security Researcher based in Québec, Canada. View work experience, education, skills, and achievements.">
+	<meta name="description" content="CV of Roberto Vallado. Full-stack .NET developer focused on application security, based in Québec, Canada. C#, ASP.NET Core, Blazor, Angular, SQL Server, Azure DevOps.">
 </svelte:head>
 
 <div class="resume">
@@ -128,6 +128,7 @@
 		</a>
 	</section>
 
+	{#if data.awards?.length}
 	<section class="achievements">
 		<h2>{$t('achievements.awards')}</h2>
 		<ul>
@@ -143,6 +144,7 @@
 			{/each}
 		</ul>
   </section>
+	{/if}
 </div>
 <style>
 .achievement-link {
