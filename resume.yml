@@ -9,7 +9,7 @@ basics:
     address: Québec, QC, Canada
 
 personal-statement: |
-  Full-stack .NET developer with five years of production experience in C#, ASP.NET Core,
+  Full-stack .NET developer with six years of production experience in C#, ASP.NET Core,
   Blazor, Angular and SQL Server. I build software that is secure by default and easy to
   maintain: clean pipelines, dependencies I can account for, and fixes made once for every
   team. Currently on a .NET 9 microservice platform at a dental manufacturer; previously at
@@ -17,7 +17,7 @@ personal-statement: |
   researcher. Works in English, French, Spanish and Portuguese.
 
 personal-statement-fr: |
-  Développeur full-stack .NET, cinq ans d'expérience en production avec C#, ASP.NET Core,
+  Développeur full-stack .NET, six ans d'expérience en production avec C#, ASP.NET Core,
   Blazor, Angular et SQL Server. Je conçois des logiciels sécuritaires par défaut et faciles
   à maintenir : pipelines propres, dépendances maîtrisées et correctifs faits une fois pour
   toutes les équipes. Actuellement sur une plateforme de microservices .NET 9 chez un

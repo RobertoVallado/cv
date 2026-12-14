@@ -13,7 +13,7 @@
 
 <svelte:head>
   <title>{$t('intro.page_title')}</title>
-  <meta name="description" content="About Roberto Vallado: full-stack .NET developer with five years of production experience and a focus on application security. Based in Québec, Canada.">
+  <meta name="description" content="About Roberto Vallado: full-stack .NET developer with six years of production experience and a focus on application security. Based in Québec, Canada.">
 </svelte:head>
 
 <h1>{$t('intro.h1')}</h1>
