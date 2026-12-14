@@ -8,7 +8,7 @@
 
 <svelte:head>
   <title>{$t('skills.page_title')}</title>
-  <meta name="description" content="Technical skills of Roberto Vallado — C#/.NET, Python, Angular, React, TypeScript, REST APIs, AI automation, SEO, PostgreSQL, Docker, and security research tools.">
+  <meta name="description" content="Skills of Roberto Vallado: C#, ASP.NET Core, Blazor, Angular, SQL Server, EF Core, RabbitMQ, Azure DevOps, Docker, application security and testing.">
 </svelte:head>
 
 <h1>{$t('skills.h1')}</h1>

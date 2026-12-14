@@ -60,6 +60,8 @@
 %-------------------------------------------------------------------------------
 % Needed to make fixed length table
 \RequirePackage{array}
+% Keep section headings with their content (no heading alone at a page bottom)
+\RequirePackage{needspace}
 % Needed to handle list environment
 \RequirePackage{enumitem}
 % Needed to handle text alignment
@@ -672,7 +674,7 @@
 % Define a section for CV
 % Usage: \cvsection{<section-title>}
 \newcommand{\cvsection}[1]{
-  \par\addvspace{\@sectionspacebefore}
+  \par\Needspace{6\baselineskip}\addvspace{\@sectionspacebefore}
   \phantomsection{}
   \sectionstyle{#1}
   \color{gray}\vhrulefill{0.10pt}

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { t } from '$lib/i18n';
 
-  const paragraphKeys = ['intro.p0','intro.p1','intro.p2','intro.p3','intro.p4','intro.p5'];
+  const paragraphKeys = ['intro.p0','intro.p1','intro.p2','intro.p3'];
 
   const navLinks = [
     { key: 'nav.experience',   url: '/experience',   icon: 'fa-briefcase' },
@@ -13,7 +13,7 @@
 
 <svelte:head>
   <title>{$t('intro.page_title')}</title>
-  <meta name="description" content="About Roberto Vallado — Full-Stack Developer and Security Researcher with 5+ years of experience in C#/.NET, Angular, REST APIs, and security research. Based in Québec, Canada.">
+  <meta name="description" content="About Roberto Vallado: full-stack .NET developer with five years of production experience and a focus on application security. Based in Québec, Canada.">
 </svelte:head>
 
 <h1>{$t('intro.h1')}</h1>

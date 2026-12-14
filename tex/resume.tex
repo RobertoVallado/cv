@@ -52,9 +52,9 @@
     pdfkeywords= {principal engineer, software engineering, CV, resume, Roberto Vallado},
     pdfcreator = {LaTeX with XeTeX},
     pdfproducer = {XeTeX},
-    pdflang = {fr-FR},
+    pdflang = {en-GB},
     pdfcreationdate = {D:20120901162042+01'00'},
-    pdfmoddate = {D:20260901121530+00'00'},
+    pdfmoddate = {D:20261213203556+00'00'},
     pdfdisplaydoctitle = true
   }%
 
@@ -80,18 +80,12 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \begin{cvpersonalstatement}
-  \item { Développeur full-stack .NET avec cinq ans d\textquotesingle{}expérience en production en C\# / .NET
-et Angular. La base, c\textquotesingle{}est livrer des logiciels qui fonctionnent : fonctionnalités,
-API, bases de données, pipelines de déploiement, la chaîne complète. Ce que j\textquotesingle{}apporte
-en plus, c\textquotesingle{}est la couche que la plupart des développeurs délèguent à d\textquotesingle{}autres : une
-compréhension réelle de la façon dont les logiciels se font compromettre et comment
-les construire pour résister. Je chasse des vulnérabilités réelles sur Bugcrowd, j\textquotesingle{}ai
-mis en place un pipeline SBOM pour détecter les dépendances vulnérables avant la mise
-en production, et je prépare le CCNA pour combler l\textquotesingle{}écart entre écrire du
-code et comprendre ce qui peut mal tourner en dessous. Lead technique récemment :
-décisions d\textquotesingle{}architecture, mentorat de quatre développeurs, prise en charge de QA et
-DevOps dans une équipe légère sans spécialistes dédiés. Ancien instructeur. Maîtrise
-de l\textquotesingle{}anglais, du français, du portugais et de l\textquotesingle{}espagnol.
+  \item { Full-stack .NET developer with five years of production experience in C\#, ASP.NET Core,
+Blazor, Angular and SQL Server. I build software that is secure by default and easy to
+maintain: clean pipelines, dependencies I can account for, and fixes made once for every
+team. Currently on a .NET 9 microservice platform at a dental manufacturing company;
+previously led technical direction for the development team at SSM Innovation Centre.
+Active bug bounty researcher. Fluent in English, French, Spanish and Portuguese.
  }
 \end{cvpersonalstatement}
 
@@ -100,74 +94,58 @@ de l\textquotesingle{}anglais, du français, du portugais et de l\textquotesingl
 %     Experience
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\cvsection{ Expérience }
+\cvsection{ Experience }
 \begin{cventries}
     \cventry
-    { Chercheur en Sécurité Indépendant }
+    { Full-Stack Web Developer (.NET) }
+    { Dental manufacturing company }
+    {}
+    { September 2026 -- Present }
+    {\begin{cvitems}
+        \item { Deliver features end to end on a .NET 9 microservice platform (ASP.NET Core, Blazor WebAssembly, MediatR, EF Core, SQL Server, RabbitMQ) and a legacy .NET Framework 4.8 / WCF ordering system. }
+        \item { Standardized versioning across 27 repositories\textquotesingle{} Azure DevOps pipelines (GitVersion, always-increasing build numbers, NuGet-safe package versions). }
+        \item { Rewrote a slow list query from its execution plans, cutting table reads by 99\% and making the page twice as fast. }
+        \item { Remediated vulnerable dependencies across the platform, including a critical transitive CVE. }
+        \item { Wrote the system documentation the team onboards with, a map of 43 repositories and an end-to-end system guide. }
+    \end{cvitems}}
+
+    \cventry
+    { Freelance Security Researcher }
     { Bugcrowd }
     {}
-    { Juillet 2023 -- Present }
+    { July 2023 -- Present }
     {\begin{cvitems}
-        \item { Recherche de vulnérabilités dans les applications web et les API REST via les méthodes OWASP, les tests manuels et des outils personnalisés. }
-        \item { Trouvé et rapporté plusieurs vulnérabilités réelles avec des write-ups clairs et reproductibles pour aider les équipes à les corriger rapidement. }
+        \item { Find and report vulnerabilities in web apps and REST APIs using OWASP methodology, manual testing and custom tooling. }
     \end{cvitems}}
 
     \cventry
-    { Développeur logiciel intermédiaire }
+    { Intermediate Software Developer }
     { SSM Innovation Centre }
     {}
-    { Juin 2023 -- Juin 2026 }
+    { June 2023 -- June 2026 }
     {\begin{cvitems}
-        \item { Pilotage de la direction technique de l\textquotesingle{}équipe, avec responsabilité sur les décisions d\textquotesingle{}architecture, les standards de qualité et les livraisons sur plusieurs projets actifs. }
-        \item { Encadrement d\textquotesingle{}une équipe de 4 développeurs, dont un étudiant en stage d\textquotesingle{}été, via des revues de code, du pair programming et des rencontres individuelles. }
-        \item { Réduction de 20\% du temps d\textquotesingle{}exécution des tests d\textquotesingle{}intégration xUnit dans les pipelines CI/CD, améliorant la cadence et le feedback de toute l\textquotesingle{}équipe. }
-        \item { Mise en place et gestion d\textquotesingle{}un pipeline SBOM pour auditer en continu toutes les dépendances tierces, identifiant les paquets vulnérables avant leur mise en production et réduisant les risques liés à la chaîne d\textquotesingle{}approvisionnement. }
-        \item { Conception et mise en place de middlewares ASP.NET Core personnalisés et de tables d\textquotesingle{}audit pilotées par attributs pour capturer et persister automatiquement les actions sensibles des utilisateurs à travers plusieurs services, améliorant la traçabilité et répondant aux exigences de conformité. }
-        \item { Rédaction et optimisation de procédures stockées et vues MSSQL complexes pour encapsuler la logique métier et répondre aux besoins de reporting, réduisant la complexité des requêtes ad hoc dans la couche applicative et améliorant les performances d\textquotesingle{}accès aux données entre les services. }
-        \item { Prise en charge des rôles QA et DevOps dans une équipe légère sans spécialistes dédiés, avec responsabilité de la stratégie de tests, de la configuration CI/CD et des déploiements en parallèle du développement de fonctionnalités. }
+        \item { Led technical direction for the team, covering architecture decisions, code standards and delivery across concurrent projects, and mentored four developers. }
+        \item { Built an SBOM pipeline that audited every third-party dependency and flagged vulnerable packages before release. }
+        \item { Designed ASP.NET Core middleware and attribute-driven audit tables that record security-relevant user actions across services. }
+        \item { Owned CI/CD and test strategy without dedicated QA or DevOps staff, and cut xUnit integration test time by 20\%. }
     \end{cvitems}}
 
     \cventry
-    { Instructeur, Applications Web \& Applications d\textquotesingle{}affaires }
+    { Web Applications \& Business Applications Instructor }
     { Sault College }
     {}
-    { Septembre 2023 -- Juin 2024 }
+    { September 2023 -- June 2024 }
     {\begin{cvitems}
-        \item { Conception et enseignement des cours de développement d\textquotesingle{}applications web et d\textquotesingle{}affaires à des cohortes de 30--35 étudiants. }
-        \item { Maintien de bons taux de complétion en adaptant l\textquotesingle{}enseignement aux différents styles d\textquotesingle{}apprentissage. }
-        \item { Mise à jour régulière du contenu des cours pour rester en phase avec les outils et pratiques actuels. }
+        \item { Designed and taught Web and Business Applications Development courses to cohorts of 30--35 students. }
     \end{cvitems}}
 
     \cventry
-    { Programmeur junior }
+    { Junior Programmer }
     { SSM Innovation Centre }
     {}
-    { Janvier 2022 -- Juin 2023 }
+    { January 2022 -- June 2023 }
     {\begin{cvitems}
-        \item { Prise en main rapide d\textquotesingle{}une base de code C\# / .NET complexe, avec des contributions aux fonctionnalités et corrections dès les premières semaines. }
-        \item { Diagnostic et extension de procédures stockées et vues MSSQL complexes, avec traçage des problèmes de données à travers plusieurs tables et couches de services. }
-        \item { Résolution autonome de problèmes techniques complexes grâce à une bonne maîtrise des algorithmes, structures de données et débogage. }
-    \end{cvitems}}
-
-    \cventry
-    { Tuteur en programmation informatique }
-    { Sault College }
-    {}
-    { Septembre 2021 -- Avril 2022 }
-    {\begin{cvitems}
-        \item { Tutorat individuel et en petits groupes pour les étudiants en programmation, pour combler les lacunes et améliorer les résultats scolaires. }
-        \item { Identification des difficultés de chaque étudiant et adaptation de l\textquotesingle{}aide apportée. }
-        \item { Bonnes relations établies avec les étudiants et le corps professoral, avec un suivi des étudiants à risque. }
-    \end{cvitems}}
-\vspace{6mm}
-    \cventry
-    { Développeur logiciel junior (stage coopératif) }
-    { SSM Innovation Centre }
-    {}
-    { Avril 2021 -- Septembre 2021 }
-    {\begin{cvitems}
-        \item { Développement de fonctionnalités prêtes pour la production en C\# et Angular dès le début du stage. }
-        \item { Participation aux revues de code et aux processus d\textquotesingle{}AQ dès le premier jour. }
+        \item { Delivered features and fixes in a large C\# / .NET, Angular and MSSQL codebase; joined as a co-op student in 2021 and was promoted twice. }
     \end{cvitems}}
 
 \end{cventries}
@@ -178,28 +156,28 @@ de l\textquotesingle{}anglais, du français, du portugais et de l\textquotesingl
 %     Education
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\cvsection{ Formation }
+\cvsection{ Education }
 \begin{cventries}
     \cventry
-    { Certification en CCNA }
+    { Certification in CCNA }
     { Cisco }
     {}
     {  }
     { In Progress }
 \vspace{4mm}
     \cventry
-    { AEC en Développement d\textquotesingle{}applications sécuritaires }
+    { AEC in Développement d\textquotesingle{}applications sécuritaires }
     { Cégep Limoilou }
     {}
-    { Avril 2026 }
+    { April 2026 }
     { Completed April 2026 }
 \vspace{4mm}
     \cventry
-    { Ontario Diploma en Computer Programming }
+    { Ontario Diploma in Computer Programming }
     { Sault College }
     {}
-    { Avril 2022 }
-    { Overall GPA 3.8 }
+    { April 2022 }
+    {  }
 \end{cventries}
 
 
@@ -207,14 +185,15 @@ de l\textquotesingle{}anglais, du français, du portugais et de l\textquotesingl
 %     Skills
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\cvsection{ Compétences }
+\cvsection{ Skills }
 \vspace{0.5mm}  % match Stats/Awards
 \begin{cvskills}
-  \cvskill{ Backend }{ C\#, .NET, Python, Python Automation, REST APIs, Node.js }
-  \cvskill{ Frontend }{ Angular, React, Next.js, TypeScript }
-  \cvskill{ Databases }{ MSSQL, Stored Procedures \& Views, PostgreSQL, MySQL, Entity Framework }
-  \cvskill{ DevOps \& Tools }{ Docker, Terraform, GitHub Actions, Git, Linux, Azure }
-  \cvskill{ Security }{ Bug Bounty, Vulnerability Research, Penetration Testing, OWASP, Burp Suite, SBOM, CCNA (in progress) }
+  \cvskill{ Backend }{ C\#, ASP.NET Core, .NET Framework / WCF, MediatR, REST APIs, RabbitMQ, Python }
+  \cvskill{ Frontend }{ Blazor WebAssembly, Telerik UI for Blazor, Angular, TypeScript }
+  \cvskill{ Data }{ SQL Server, T-SQL \& Stored Procedures, Execution Plans, EF Core / EF6 }
+  \cvskill{ DevOps \& Cloud }{ Azure DevOps Pipelines, Azure Key Vault, Docker, Git, GitVersion, Linux }
+  \cvskill{ Security }{ OWASP, Burp Suite, SBOM \& Dependency Scanning, Keycloak / OIDC, Bug Bounty }
+  \cvskill{ Testing }{ xUnit, Moq, Testcontainers }
 \end{cvskills}
 
 
@@ -223,31 +202,20 @@ de l\textquotesingle{}anglais, du français, du portugais et de l\textquotesingl
 %     Achievements Statistics
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\cvsection{ Réalisations }
+\cvsection{ Stats }
 \vspace{0.5mm}
 \begin{cvachievements}
 \setlength{\itemsep}{0mm}
-  \item { Conception et mise en œuvre d'un pipeline SBOM au SSM Innovation Centre pour identifier et corriger proactivement les bibliothèques tierces vulnérables, intégrant la sécurité de la chaîne d'approvisionnement dans le processus de livraison de l'équipe. }
-  \item { Chercheur en sécurité actif sur Bugcrowd, identification et divulgation responsable de vulnérabilités réelles dans des API REST et des applications web. \href{ https://bugcrowd.com }{\scriptsize\color{lightgray}\faLink} }
-  \item { AEC en développement d'applications sécuritaires complétée au Cégep Limoilou en avril 2026, en parallèle de recherches actives en bug bounty. }
-  \item { Revenu enseigner au Collège Sault un an seulement après y avoir obtenu son diplôme, en concevant et dispensant des cours de développement d'applications. }
-  \item { Diplômé avec une moyenne de 3,8 du programme en programmation informatique du Collège Sault. }
-  \item { Maîtrise de l'anglais, du français, du portugais et de l'espagnol, avec une capacité à travailler au Canada, aux États-Unis et en Amérique latine sans barrière linguistique. }
+  \item { Built dependency security into delivery at two employers, with an SBOM pipeline that flagged vulnerable packages before release and the remediation of a critical transitive CVE. }
+  \item { Cut a slow production query's table reads by 99\% and made its page twice as fast, working from SQL Server execution plans. }
+  \item { Active Bugcrowd researcher, with vulnerabilities reported in production web apps and APIs. \href{ https://bugcrowd.com }{\scriptsize\color{lightgray}\faLink} }
+  \item { AEC in Secure Application Development, Cégep Limoilou (2026). }
 \end{cvachievements}
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %     Awards
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\cvsection{ Prix et distinctions }
-\vspace{0.5mm}
-\begin{cvachievements}
-\setlength{\itemsep}{0mm}
-  \item { \textbf{ ADnet Award in Memory of Wilfred Lefresne (2022) } - Décerné par ADnet (Algoma District Community Network) aux étudiants en technologies de l\textquotesingle{}information faisant preuve de bénévolat, de leadership et d\textquotesingle{}innovation. }
-  \item { \textbf{ President\textquotesingle{}s Academic Excellence Scholarship (2021) } - Décerné par le Collège Sault pour des performances académiques exceptionnelles. }
-  \item { \textbf{ ADnet Award in Memory of Wilfred Lefresne (2021) } - Décerné par ADnet (Algoma District Community Network) aux étudiants en technologies de l\textquotesingle{}information faisant preuve de bénévolat, de leadership et d\textquotesingle{}innovation. }
-\end{cvachievements}
 
 
 
@@ -257,7 +225,7 @@ de l\textquotesingle{}anglais, du français, du portugais et de l\textquotesingl
 \vspace{5mm}
 \begin{center}
     \tiny\color{lightgray}
-    CV généré avec LaTeX, voir les sources sur
+    Resume built with LaTeX, view source at
     \href{https://github.com/robertovallado/cv}{ github.com/robertovallado/cv }.
 \end{center}
 \ 
