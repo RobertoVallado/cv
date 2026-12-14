@@ -128,14 +128,15 @@ work:
 - name: SSM Innovation Centre
   position: Junior Software Developer
   position-fr: Développeur logiciel junior
-  startDate: 2022-01
+  startDate: 2021-04
   endDate: 2023-06
   highlights:
   - Delivered features and fixes in a large C# / .NET, Angular and SQL Server codebase;
-    promoted to Intermediate in 2023.
+    joined in 2021 through a co-op placement and was promoted twice.
   highlights-fr:
   - Développement de fonctionnalités et de correctifs dans une large base de code C# /
-    .NET, Angular et SQL Server ; promu développeur intermédiaire en 2023.
+    .NET, Angular et SQL Server ; arrivé en 2021 dans le cadre d'un stage coopératif, deux
+    promotions.
 
 - name: Bugcrowd
   position: Freelance Security Researcher
