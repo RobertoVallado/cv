@@ -39,6 +39,7 @@ Push to `main` → GitHub Actions builds both PDFs and deploys the site. Done.
 | What | Where to edit | Affects |
 |---|---|---|
 | Name, headline, email, links | `resume.yml` → `basics` | Sidebar, home page, PDF header |
+| Social preview image | `make banner` (`lib/make_banner.py`, reads `basics`) | `web/static/banner.png` (og:image) — re-run after changing the headline |
 | Personal summary (EN) | `resume.yml` → `personal-statement` | Home page, PDF |
 | Personal summary (FR) | `resume.yml` → `personal-statement-fr` | Home page (FR), FR PDF |
 | Job history (EN) | `resume.yml` → `work[].highlights` | Home page, Experience page, PDF |
@@ -217,7 +218,7 @@ web/
     components/
       Language.svelte     Tech badge — SimpleIcons CDN, 50+ techs configured
     styles/
-      variables.scss      Color palette (#22a866 forest green, dark backgrounds)
+      variables.scss      Color palette (VS Code Dark+: #1e1e1e editor, #252526 sidebar, #3794ff blue)
       page-global.scss    Layout, sidebar, header, responsive
       link.scss           Buttons (.download-btn, .big-btn, .small-btn), links
       resume-main.scss    Home page resume section styles

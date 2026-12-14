@@ -67,7 +67,7 @@
   .job {
     padding: 1rem 0;
     &:not(:last-child) {
-      border-bottom: 1px solid color-mix(in srgb, var(--primary) 20%, transparent);
+      border-bottom: 1px solid var(--border-color);
     }
   }
   .job-header {
@@ -83,9 +83,12 @@
   .company { font-size: 0.85rem; font-weight: 500; opacity: 0.65; letter-spacing: 0.02em; }
   .job-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 0.25rem; }
   .dates { font-size: 0.78rem; opacity: 0.6; white-space: nowrap; }
+  @media (max-width: 768px) {
+    .job-meta { flex-direction: row; align-items: center; gap: 0.5rem; }
+  }
   .badge-current {
     font-size: 0.65rem; font-weight: 600; letter-spacing: 0.05em;
-    text-transform: uppercase; background: var(--primary); color: #0a0c10;
+    text-transform: uppercase; background: var(--statusbar); color: #ffffff;
     padding: 0.1rem 0.45rem; border-radius: 99px;
   }
   .highlights {

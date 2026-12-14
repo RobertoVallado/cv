@@ -22,7 +22,7 @@
     letter-spacing: 0.1em;
     color: var(--secondary);
     padding-bottom: 0.3rem;
-    &::before { content: '// '; opacity: 0.4; color: var(--text-color-dim); }
+    &::before { content: '// '; color: var(--accent-comment); }
   }
 
   h3 {

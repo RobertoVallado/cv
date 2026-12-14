@@ -10,7 +10,7 @@
 body {
   min-height: 100vh;
   margin: 0;
-  background-color: var(--color-bg-1);
+  background-color: var(--background);
 }
 
 h1, h2, p {
@@ -22,7 +22,7 @@ p {
 }
 
 a {
-  color: var(--color-theme-1);
+  color: var(--primary);
   text-decoration: none;
 }
 
@@ -43,12 +43,12 @@ h2 {
 pre {
   font-size: 14px;
   font-family: var(--font-mono);
-  background-color: rgba(26, 67, 191, 0.05);
-  border: 1px solid rgba(26, 67, 191, 0.18);
+  background-color: var(--background-sidebar);
+  border: 1px solid var(--border-color);
   border-radius: 4px;
   padding: 0.5em;
   overflow-x: auto;
-  color: var(--color-theme-1);
+  color: var(--primary);
 }
 
 input, button {
@@ -76,12 +76,12 @@ button:focus:not(:focus-visible) {
   white-space: nowrap;
 }
 
-::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: #08090e; }
-::-webkit-scrollbar-thumb { background: rgba(26, 67, 191, 0.25); border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(26, 67, 191, 0.5); }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(121, 121, 121, 0.4); }
+::-webkit-scrollbar-thumb:hover { background: rgba(100, 100, 100, 0.7); }
 
 ::selection {
-  background: rgba(26, 67, 191, 0.2);
-  color: #e8ebf0;
+  background: var(--selection);
+  color: var(--text-color-bright);
 }
