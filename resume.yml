@@ -51,6 +51,15 @@ education:
   endDate: '2022-04'
   score: ''
 
+- institution: Cégep Limoilou
+  area: Computer Science Technology (Network Management)
+  area-fr: Techniques de l'informatique (Gestion de réseaux)
+  studyType: DEC
+  startDate: ''
+  endDate: ''
+  score: 'In progress'
+  score-fr: 'En cours'
+
 - institution: Cisco
   area: ''
   studyType: CCNA certification
