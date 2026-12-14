@@ -49,7 +49,7 @@
     pdftitle   = {CV: {{ basics.name | latex_escape }}},
     pdfauthor  = {{ "{" }}{{ basics.name | latex_escape }}{{ "}" }},
     pdfsubject = {Curriculum Vitae},
-    pdfkeywords= {principal engineer, software engineering, CV, resume, {{ basics.name | latex_escape }}},
+    pdfkeywords= {full-stack .NET developer, application security, C\#, ASP.NET Core, Blazor, SQL Server, CV, {{ basics.name | latex_escape }}},
     pdfcreator = {LaTeX with XeTeX},
     pdfproducer = {XeTeX},
     pdflang = {% if lang == 'fr' %}{fr-FR}{% else %}{en-GB}{% endif %},
@@ -63,12 +63,19 @@
   \color{white} %
   \begin{center} %
     \headerfirstnamestyle{ {{ basics.name.split(' ')[0] | latex_escape }} } %
-    \headerlastnamestyle{  {{ basics.name.split(' ')[1] | latex_escape }} }\\[2mm] %
+    \headerlastnamestyle{  {{ basics.name.split(' ')[1] | latex_escape }} }\\[1mm] %
+{%- if basics.headline %}
+    {\large {{ basics.headline | latex_escape }} }\\[2mm] %
+{%- endif %}
+    \small %
     \faEnvelope~\href{mailto:{{ basics.email | latex_escape }}}{{ basics.email | latex_escape }} %
     \quad|\quad %
-    \faMapMarker~{{ basics.location.address | latex_escape }} %
+    \faMapMarker~{{ basics.location.address | latex_escape }}\\[1mm] %
+    \faGithub~\href{ {{ basics.url | latex_escape }} }{ {{ basics.url | replace('https://', '') | latex_escape }} } %
+{%- if basics.linkedin %}
     \quad|\quad %
-    \faLink~\href{ {{ basics.url | latex_escape }} }{ {{ basics.url | latex_escape }} } %
+    \faLinkedinSquare~\href{ {{ basics.linkedin | latex_escape }} }{ {{ basics.linkedin | replace('https://www.', '') | replace('https://', '') | trim('/') | latex_escape }} } %
+{%- endif %}
   \end{center} %
 }
 \endgroup
@@ -115,7 +122,7 @@
 \begin{cventries}
 {%- for edu in education %}
     \cventry
-    { {{ edu.studyType | latex_escape }} {{ labels.edu_connector }} {{ edu.area | latex_escape }} }
+    { {{ edu.studyType | latex_escape }}{% if edu.area %} {{ labels.edu_connector }} {{ edu.area | latex_escape }}{% endif %} }
     { {{ edu.institution | latex_escape }} }
     {}
     { {{ edu.endDate | format_date if edu.endDate else '' | latex_escape }} }
@@ -141,19 +148,7 @@
 {% endif %}
 
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%     Achievements Statistics
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-{% if achievements %}
-\cvsection{ {{ labels.stats | latex_escape }} }
-\vspace{0.5mm}
-\begin{cvachievements}
-\setlength{\itemsep}{0mm}
-{%- for ach in achievements %}
-  \item { {{ ach.text | markdown_to_latex | safe }}{% if ach.source %} \href{ {{ ach.source | latex_escape }} }{\scriptsize\color{lightgray}\faLink}{% endif %} }
-{%- endfor %}
-\end{cvachievements}
-{%- endif %}
+% Achievements are shown on the website only: in the PDF they repeat Experience.
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -171,14 +166,4 @@
 {% endif %}
 
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%     Footer
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\vspace{5mm}
-\begin{center}
-    \tiny\color{lightgray}
-    {{ labels.footer | latex_escape }}
-    \href{https://github.com/robertovallado/cv}{ github.com/robertovallado/cv }.
-\end{center}
-\ 
 \end{document}

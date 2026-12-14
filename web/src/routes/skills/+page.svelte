@@ -1,7 +1,7 @@
 <script lang="ts">
   import Language from '../../components/Language.svelte';
-  import { t } from '$lib/i18n';
-  export let data: { skills: { name: string; keywords: string[] }[] };
+  import { t, locale } from '$lib/i18n';
+  export let data: { skills: { name: string; keywords: string[]; [k: string]: any }[] };
   const { skills } = data;
   $: softSkills = $t('skills.soft') as { skill: string; desc: string }[];
 </script>
@@ -15,9 +15,9 @@
 <p class="intro">{$t('skills.intro')}</p>
 
 {#each skills as group}
-  <h3>{group.name}</h3>
+  <h3>{$locale === 'fr' && group['name-fr'] ? group['name-fr'] : group.name}</h3>
   <ul class="tech-list">
-    {#each group.keywords as tech}
+    {#each ($locale === 'fr' && group['keywords-fr'] ? group['keywords-fr'] : group.keywords) as tech}
       <li><Language language={tech} /></li>
     {/each}
   </ul>

@@ -17,21 +17,22 @@
     "tagline": "Développeur full-stack .NET. Je conçois des logiciels sécuritaires par défaut et faciles à maintenir.",
     "p0": "Depuis cinq ans, je livre des logiciels en production avec C#, ASP.NET Core, Blazor, Angular et SQL Server, des fonctionnalités jusqu'aux pipelines qui les déploient. Je travaille aujourd'hui sur une plateforme de microservices .NET 9 chez un fabricant dentaire (applications Blazor, paquets NuGet partagés, événements RabbitMQ, Keycloak, Azure DevOps), en parallèle d'un système patrimonial .NET Framework / WCF qui fait encore tourner une partie des opérations.",
     "p1": "L'essentiel de mon impact vient du travail dont toute l'équipe dépend. Quand le même problème apparaît dans plusieurs applications, je cherche la cause commune et je la corrige une seule fois, dans la bibliothèque partagée ou le pipeline, puis je mesure le résultat et je le documente pour que d'autres puissent le refaire. C'est ainsi qu'une requête lente a perdu 99 % de ses lectures de tables, et que 27 dépôts ont maintenant des numéros de build toujours croissants.",
-    "p2": "La sécurité fait partie du travail, pas d'un à-côté. Je vérifie les permissions côté serveur, je donne à chaque service uniquement les accès dont il a besoin et je garde le contrôle de ce que nos dépendances apportent. Chez SSM Innovation Centre, j'ai mis en place un pipeline SBOM et des pistes d'audit pour la conformité. Je signale des vulnérabilités sur Bugcrowd, je détiens une AEC en développement d'applications sécuritaires du Cégep Limoilou et je prépare le CCNA.",
-    "p3": "Chez SSM, j'ai aussi assuré la direction technique de l'équipe : décisions d'architecture, normes de code et livraison sur plusieurs projets en parallèle, mentorat de quatre développeurs, et responsabilité du CI/CD et des tests sans équipe QA ni DevOps dédiée. Auparavant, j'ai enseigné le développement d'applications web et d'affaires au Collège Sault. Basé à Québec ; je travaille en français, en anglais, en espagnol et en portugais."
+    "p2": "La sécurité fait partie du travail, pas d'un à-côté. Je vérifie les permissions côté serveur, je contrôle l'appartenance de chaque fichier demandé et je garde le contrôle de ce que nos dépendances apportent. Chez SSM Innovation Centre, j'ai mis en place un pipeline SBOM et des pistes d'audit pour la conformité. Je signale des vulnérabilités sur Bugcrowd, je détiens une AEC en développement d'applications sécuritaires du Cégep Limoilou et je prépare le CCNA.",
+    "p3": "Chez SSM, j'ai aussi assuré la direction technique de l'équipe : décisions d'architecture, normes de code et livraison sur plusieurs projets en parallèle, mentorat de quatre développeurs, et responsabilité du CI/CD et des tests sans équipe QA ni DevOps dédiée. En parallèle, j'ai enseigné pendant un an le développement d'applications web et d'affaires au Collège Sault. Basé à Québec ; je travaille en français, en anglais, en espagnol et en portugais."
   },
   "experience": {
     "page_title": "Roberto Vallado | CV | Expérience",
     "h1": "Expérience",
     "current": "Actuel",
-    "at": "chez"
+    "at": "chez",
+    "present": "Présent"
   },
   "skills": {
     "page_title": "Roberto Vallado | CV | Compétences",
     "h1": "Compétences",
     "intro": "La pile que j'utilise au quotidien, travail actuel en premier, et ma façon de travailler en équipe.",
     "soft_title": "Façon de travailler",
-    "note": "Des références sont disponibles sur demande pour attester autant des compétences techniques que de la collaboration en équipe. Pour un aperçu complet de mon travail, visitez mon",
+    "note": "Pour le code et les projets personnels, consultez mon",
     "github": "profil GitHub",
     "soft": [
       {
@@ -52,11 +53,11 @@
       },
       {
         "skill": "Communication claire",
-        "desc": "Je signale tôt les risques aux personnes qui en sont responsables et j'explique les compromis techniques aux développeurs comme aux parties prenantes non techniques, en quatre langues."
+        "desc": "Je signale tôt les risques aux personnes qui en sont responsables et j'explique les compromis techniques aux développeurs comme aux parties prenantes non techniques."
       },
       {
-        "skill": "Changements sûrs et réversibles",
-        "desc": "Projet pilote d'abord, déploiements masqués, nouveaux modules en parallèle des anciens jusqu'à leur validation en production."
+        "skill": "Changer dans le bon ordre",
+        "desc": "Les changements de modèle de données passent d'abord par la bibliothèque partagée, puis par chaque application, pour que les applications modernes et patrimoniales restent alignées."
       }
     ]
   },
@@ -71,7 +72,7 @@
     "contact": "me contacter",
     "stats": [
       {
-        "stat": "Intégration de la sécurité des dépendances à la livraison chez deux employeurs : pipeline SBOM qui signale les paquets vulnérables avant la mise en production, et correction d'une CVE critique transitive",
+        "stat": "Mise en place d'un pipeline SBOM chez SSM Innovation Centre qui signale les paquets vulnérables avant la mise en production, et correction d'une CVE critique transitive dans mon poste actuel",
         "source": ""
       },
       {
@@ -83,16 +84,16 @@
         "source": ""
       },
       {
+        "stat": "Création d'une suite de tests d'intégration Testcontainers (SQL Server dans Docker) dont les 49 tests ont révélé un vrai bogue dans une vue SQL",
+        "source": ""
+      },
+      {
         "stat": "Direction technique de l'équipe de développement chez SSM Innovation Centre (architecture, normes de code, CI/CD) et mentorat de quatre développeurs",
         "source": ""
       },
       {
         "stat": "Chercheur actif sur Bugcrowd, avec des vulnérabilités signalées dans des applications web et des API en production",
         "source": "https://bugcrowd.com"
-      },
-      {
-        "stat": "AEC en développement d'applications sécuritaires, Cégep Limoilou (2026)",
-        "source": ""
       }
     ],
     "awards_list": []
@@ -124,23 +125,22 @@
     "and": "et",
     "ideal_role": "Pour ma façon d'aborder le travail, consultez la page",
     "ideal_role_page": "ma façon de travailler",
-    "ideal_role_end": ".",
-    "references": "Des références sont disponibles sur demande."
+    "ideal_role_end": "."
   },
   "ideal_role": {
     "page_title": "Roberto Vallado | CV | Ma façon de travailler",
     "h1": "Ma façon de travailler",
     "p0": "Le fil conducteur de mon travail : je ne m'arrête pas au ticket. Je trouve la cause commune, je la corrige une seule fois pour toutes les applications, je mesure le résultat et je le documente pour que l'équipe puisse le refaire.",
-    "p1": "Les mêmes principes s'appliquent, que je sois dans un microservice .NET 9 ou dans une page WebForms de quinze ans.",
+    "p1": "Les mêmes principes s'appliquent, que je sois dans un microservice .NET 9 ou dans une page WebForms patrimoniale.",
     "values_title": "Principes",
     "values_sub": "Ce que je choisis encore et encore, dans chaque équipe",
     "values": [
       "Corriger au bon niveau : une seule fois, dans la bibliothèque partagée ou le pipeline, jamais application par application.",
       "Mesurer plutôt que deviner : plans d'exécution, profilage et mesures avant/après.",
       "Défense en profondeur : les vérifications côté client servent l'expérience, l'API vérifie de nouveau.",
-      "Moindre privilège : un compte de base de données et de bus de messages par application, un coffre de secrets par application et par environnement.",
-      "Ordre de changement sûr : faire la rotation d'abord, nettoyer en dernier, et retenir un changement qui casserait le versionnage en aval.",
-      "Déploiements réversibles : projet pilote d'abord, points d'entrée masqués, nouveaux modules en parallèle des anciens."
+      "Le code partagé d'abord : modifier et publier la bibliothèque partagée, puis mettre à jour chaque application, pour garder applications modernes et patrimoniales sur un même schéma.",
+      "Tester contre le vrai système : des tests d'intégration sur un vrai SQL Server attrapent ce que les simulations en mémoire ratent.",
+      "Signaler les risques tôt, par écrit, à la personne qui en est responsable."
     ],
     "more": "Mon parcours est sur la page",
     "more_intro": "intro",

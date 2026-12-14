@@ -26,7 +26,7 @@ resume.yml  ← edit this to update most content
           │
           └── i18n JSON — web/src/lib/locales/
                 ├── en.json  → intro bio, achievements page, contact,
-                │              ideal-role, soft skills, all UI labels
+                │              how-i-work, soft skills, all UI labels
                 └── fr.json  → French translations of all the above
 ```
 
@@ -50,7 +50,7 @@ Push to `main` → GitHub Actions builds both PDFs and deploys the site. Done.
 | /achievements page (FR) | `web/src/lib/locales/fr.json` → `achievements.stats` | Achievements page (FR) only |
 | Intro bio | `web/src/lib/locales/*.json` → `intro.p0–p5` | Intro page |
 | Contact text | `web/src/lib/locales/*.json` → `contact.*` | Contact page |
-| Ideal role text | `web/src/lib/locales/*.json` → `ideal_role.*` | Ideal Role page |
+| How I work text | `web/src/lib/locales/*.json` → `ideal_role.*` | How I work page |
 | All nav / UI labels | `web/src/lib/locales/*.json` → `nav.*` | Everywhere |
 
 > **Note:** The `/achievements` page and the home page achievements section have separate content sources. Update both `resume.yml` achievements and the i18n JSON stats when changing achievements content.
@@ -67,7 +67,7 @@ git commit -m "update cv"
 git push
 ```
 
-For narrative page content (intro bio, contact text, ideal role, achievements page):
+For narrative page content (intro bio, contact text, how I work, achievements page):
 
 ```bash
 # edit web/src/lib/locales/en.json  (English)
@@ -213,7 +213,7 @@ web/
       skills/             Skill groups from resume.yml + Language badge component
       achievements/       Stats + awards from i18n JSON (no server load)
       contact/            Contact (fully i18n, no server load)
-      ideal-role/         Role preferences (fully i18n, no server load)
+      how-i-work/         Working principles (fully i18n, no server load); /ideal-role redirects here
       download/           Triggers browser download of EN or FR PDF
     components/
       Language.svelte     Tech badge — SimpleIcons CDN, 50+ techs configured
