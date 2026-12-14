@@ -6,12 +6,18 @@
 
 	const makeUrlretty = (url: string) => url.replace(/(^\w+:|^)\/\//, '');
 
-	const formatData = (date: string) => {
+	const MONTHS = {
+		en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+		fr: ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'],
+	};
+	$: formatData = (date: string) => {
+		if (!date || date === 'Present') return $t('experience.present');
 		if (!date.match(/^\d{4}-\d{2}$/)) return date;
 		const [year, month] = date.split('-');
-		const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-		return `${months[parseInt(month) - 1]} ${year}`;
+		return `${MONTHS[isFr ? 'fr' : 'en'][parseInt(month) - 1]} ${year}`;
 	}
+	// French variant of a field (`field-fr`) when the locale is French and it is set
+	$: loc = (obj: any, field: string) => (isFr && obj[`${field}-fr`]) || obj[field];
 
 	$: isFr = $locale === 'fr';
 	$: personalStatement = isFr && data['personal-statement-fr']
@@ -52,7 +58,7 @@
 			<h2>{$t('nav.experience')}</h2>
 			{#each data.work as job}
 				<div>
-					<h3>{job.name}</h3>
+					<h3>{loc(job, 'name')}</h3>
 					<h4>
 						{isFr && job['position-fr'] ? job['position-fr'] : job.position}
 						<span class="grey">{formatData(job.startDate)} - {formatData(job.endDate)}</span>
@@ -80,8 +86,8 @@
     {#each data.education as edu}
       <div>
         <h3>{edu.institution}</h3>
-        <h4>{edu.area} ({edu.studyType})</h4>
-        <p>{edu.score}</p>
+        <h4>{loc(edu, 'area') ? `${loc(edu, 'area')} (${loc(edu, 'studyType')})` : loc(edu, 'studyType')}</h4>
+        {#if loc(edu, 'score')}<p>{loc(edu, 'score')}</p>{/if}
       </div>
     {/each}
   </section>
@@ -92,7 +98,7 @@
 		<ul>
 		{#each data.skills as skill}
 			<li>
-				<b>{skill.name}: </b> {skill.keywords.join(', ')}
+				<b>{loc(skill, 'name')}: </b> {loc(skill, 'keywords').join(', ')}
 			</li>
     {/each}
 		</ul>

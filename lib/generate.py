@@ -29,7 +29,6 @@ LANG_LABELS = {
         'projects':      'Projects',
         'present':       'Present',
         'edu_connector': 'in',
-        'footer':        'Resume built with LaTeX, view source at',
     },
     'fr': {
         'experience':    'Expérience',
@@ -40,7 +39,6 @@ LANG_LABELS = {
         'projects':      'Projets',
         'present':       'Présent',
         'edu_connector': 'en',
-        'footer':        'CV généré avec LaTeX, voir les sources sur',
     },
 }
 
@@ -59,6 +57,27 @@ def load_resume(yaml_path: str) -> dict:
         raise
 
 
+FR_NBSP_PUNCT = re.compile(r' ([;:!?»])')
+
+
+def fr_typography(value):
+    """French typography: non-breaking space before ; : ! ? so they never start a line."""
+    if isinstance(value, str):
+        return FR_NBSP_PUNCT.sub('\u00a0\\1', value)
+    if isinstance(value, list):
+        return [fr_typography(v) for v in value]
+    if isinstance(value, dict):
+        return {k: fr_typography(v) for k, v in value.items()}
+    return value
+
+
+def _swap(obj: dict, *fields: str) -> None:
+    """Replace obj[field] with obj[field + '-fr'] when the French value is set."""
+    for field in fields:
+        if obj.get(f'{field}-fr'):
+            obj[field] = obj[f'{field}-fr']
+
+
 def localize_data(resume_data: dict, lang: str) -> dict:
     """Swap English fields for their French equivalents when lang='fr'."""
     if lang == 'en':
@@ -66,16 +85,22 @@ def localize_data(resume_data: dict, lang: str) -> dict:
 
     data = copy.deepcopy(resume_data)
 
-    # Personal statement
+    # Personal statement and headline
     if data.get('personal-statement-fr'):
         data['personal-statement'] = data['personal-statement-fr']
+    _swap(data.get('basics', {}), 'headline')
 
     # Work entries
     for job in data.get('work', []):
-        if job.get('position-fr'):
-            job['position'] = job['position-fr']
-        if job.get('highlights-fr'):
-            job['highlights'] = job['highlights-fr']
+        _swap(job, 'name', 'position', 'highlights')
+
+    # Education
+    for edu in data.get('education', []):
+        _swap(edu, 'area', 'studyType', 'score')
+
+    # Skills
+    for skill in data.get('skills', []):
+        _swap(skill, 'name', 'keywords')
 
     # Achievements
     for ach in data.get('achievements', []):
@@ -87,7 +112,7 @@ def localize_data(resume_data: dict, lang: str) -> dict:
         if award.get('summary-fr'):
             award['summary'] = award['summary-fr']
 
-    return data
+    return fr_typography(data)
 
 
 def latex_escape(text: str) -> str:
@@ -108,6 +133,7 @@ def latex_escape(text: str) -> str:
         '\'': r'\textquotesingle{}',
         '—':  r'---',
         '–':  r'--',
+        '\u00a0': '~',
     }
     return ''.join(latex_special_chars.get(char, char) for char in text)
 
@@ -124,6 +150,8 @@ def markdown_to_latex(text):
 def make_format_date(lang: str):
     """Return a locale-aware date formatter."""
     def format_date(date_str: str) -> str:
+        if str(date_str).strip().lower() in ('present', 'présent'):
+            return LANG_LABELS.get(lang, LANG_LABELS['en'])['present']
         formats = ['%d-%m-%Y', '%m-%Y', '%Y-%m-%d', '%Y-%m']
         for fmt in formats:
             try:

@@ -46,9 +46,8 @@
     <a href="https://github.com/RobertoVallado" target="_blank">GitHub</a>.
   </p>
   <p>
-    {$t('contact.ideal_role')} <a href="/ideal-role">{$t('contact.ideal_role_page')}</a>{$t('contact.ideal_role_end')}
+    {$t('contact.ideal_role')} <a href="/how-i-work">{$t('contact.ideal_role_page')}</a>{$t('contact.ideal_role_end')}
   </p>
-  <p>{$t('contact.references')}</p>
 </div>
 
 <style lang="scss">

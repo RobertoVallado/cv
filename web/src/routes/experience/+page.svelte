@@ -16,6 +16,7 @@
 
   $: jobs = work.map(job => ({
     ...job,
+    displayName: $locale === 'fr' && job['name-fr'] ? job['name-fr'] : job.name,
     displayPosition: $locale === 'fr' && job['position-fr'] ? job['position-fr'] : job.position,
     displayHighlights: $locale === 'fr' && job['highlights-fr'] ? job['highlights-fr'] : job.highlights,
   }));
@@ -33,7 +34,7 @@
     <div class="job-header">
       <div class="job-title-block">
         <h2 class="position">{job.displayPosition}</h2>
-        <span class="company">{$t('experience.at')} {job.name}</span>
+        <span class="company">{$t('experience.at')} {job.displayName}</span>
       </div>
       <div class="job-meta">
         <span class="dates">

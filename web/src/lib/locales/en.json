@@ -15,23 +15,24 @@
     "h1": "Intro",
     "greeting": "Hi, I'm Roberto",
     "tagline": "Full-stack .NET developer. I build software that is secure by default and easy to maintain.",
-    "p0": "I've spent five years shipping production software in C#, ASP.NET Core, Blazor, Angular and SQL Server, from the features to the pipelines that deploy them. Today I work on a .NET 9 microservice platform at a dental manufacturing company (Blazor apps, shared NuGet packages, RabbitMQ events, Keycloak, Azure DevOps), alongside a legacy .NET Framework / WCF system that still runs part of the business.",
+    "p0": "I've spent five years shipping production software in C#, ASP.NET Core, Blazor, Angular and SQL Server, from the features to the pipelines that deploy them. Today I work on a .NET 9 microservice platform at a dental manufacturer (Blazor apps, shared NuGet packages, RabbitMQ events, Keycloak, Azure DevOps), alongside a legacy .NET Framework / WCF system that still runs part of the business.",
     "p1": "Most of my impact comes from work the whole team depends on. When the same problem shows up in several apps, I look for the shared cause and fix it once, in the shared library or the pipeline, then measure the result and write it down so others can repeat it. That is how a slow query lost 99% of its table reads, and how 27 repositories ended up with build numbers that always go up.",
-    "p2": "Security is part of the job, not a side interest. I enforce permissions on the server, give each service only the access it needs, and keep track of what our dependencies pull in. At SSM Innovation Centre I built an SBOM pipeline and audit trails for compliance. I report vulnerabilities on Bugcrowd, hold an AEC in Secure Application Development from Cégep Limoilou, and am working toward the CCNA.",
-    "p3": "At SSM I also led the team's technical direction: architecture decisions, code standards and delivery across concurrent projects, mentoring four developers, and owning CI/CD and testing with no dedicated QA or DevOps staff. Before that I taught web and business application development at Sault College. Based in Québec City; I work in English, French, Spanish and Portuguese."
+    "p2": "Security is part of the job, not a side interest. I enforce permissions on the server, check ownership on every file request, and keep track of what our dependencies pull in. At SSM Innovation Centre I built an SBOM pipeline and audit trails for compliance. I report vulnerabilities on Bugcrowd, hold an AEC in Secure Application Development from Cégep Limoilou, and am working toward the CCNA.",
+    "p3": "At SSM I also led the team's technical direction: architecture decisions, code standards and delivery across concurrent projects, mentoring four developers, and owning CI/CD and testing with no dedicated QA or DevOps staff. Alongside that role, I taught web and business application development at Sault College for a year. Based in Québec City; I work in English, French, Spanish and Portuguese."
   },
   "experience": {
     "page_title": "Roberto Vallado | CV | Experience",
     "h1": "Experience",
     "current": "Current",
-    "at": "at"
+    "at": "at",
+    "present": "Present"
   },
   "skills": {
     "page_title": "Roberto Vallado | CV | Skills",
     "h1": "Skills",
     "intro": "The stack I use day to day, current work first, and how I work with a team.",
     "soft_title": "Working style",
-    "note": "References are available upon request and can speak to both technical ability and team collaboration. For a full view of my work, visit my",
+    "note": "For code and side projects, see my",
     "github": "GitHub profile",
     "soft": [
       {
@@ -52,11 +53,11 @@
       },
       {
         "skill": "Clear communication",
-        "desc": "Raise risks early to the people who own them, and explain technical trade-offs to developers and non-technical stakeholders, in four languages."
+        "desc": "Raise risks early to the people who own them, and explain technical trade-offs to developers and non-technical stakeholders."
       },
       {
-        "skill": "Safe, reversible change",
-        "desc": "Pilot first, hidden rollouts, new modules running side by side with legacy ones until production proves them."
+        "skill": "Change in the right order",
+        "desc": "Data-model changes go through the shared library first, then each app, so modern and legacy apps never drift apart."
       }
     ]
   },
@@ -71,7 +72,7 @@
     "contact": "get in touch",
     "stats": [
       {
-        "stat": "Built dependency security into delivery at two employers: an SBOM pipeline that flagged vulnerable packages before release, and the remediation of a critical transitive CVE",
+        "stat": "Built an SBOM pipeline at SSM Innovation Centre that flagged vulnerable packages before release, and remediated a critical transitive CVE in my current role",
         "source": ""
       },
       {
@@ -83,16 +84,16 @@
         "source": ""
       },
       {
+        "stat": "Built a Testcontainers integration-test suite (SQL Server in Docker) whose 49 tests caught a real bug in a SQL view",
+        "source": ""
+      },
+      {
         "stat": "Led technical direction for the development team at SSM Innovation Centre, covering architecture, code standards and CI/CD, and mentored four developers",
         "source": ""
       },
       {
         "stat": "Active Bugcrowd researcher, with vulnerabilities reported in production web apps and APIs",
         "source": "https://bugcrowd.com"
-      },
-      {
-        "stat": "AEC in Secure Application Development, Cégep Limoilou (2026)",
-        "source": ""
       }
     ],
     "awards_list": []
@@ -124,23 +125,22 @@
     "and": "and",
     "ideal_role": "For how I approach the work, see the",
     "ideal_role_page": "how I work",
-    "ideal_role_end": "page.",
-    "references": "References are available upon request."
+    "ideal_role_end": "page."
   },
   "ideal_role": {
     "page_title": "Roberto Vallado | CV | How I work",
     "h1": "How I work",
     "p0": "The pattern across my work: I don't stop at the ticket. I find the shared cause, fix it once for every app, measure the result and write it down so the team can repeat it.",
-    "p1": "The same principles hold whether I'm in a .NET 9 microservice or a fifteen-year-old WebForms page.",
+    "p1": "The same principles hold whether I'm in a .NET 9 microservice or a legacy WebForms page.",
     "values_title": "Principles",
     "values_sub": "What I keep choosing, on every team",
     "values": [
       "Fix it at the right level: once, in the shared library or pipeline, never app by app.",
       "Measure, don't guess: execution plans, profiling and before/after numbers.",
       "Defense in depth: client checks are for UX, the API checks again.",
-      "Least privilege: one database and message-bus login per app, one secret store per app and environment.",
-      "Safe change order: rotate first, clean up last, and hold back a change that would break versioning downstream.",
-      "Reversible rollouts: pilot first, hidden entry points, new modules side by side with legacy ones."
+      "Shared code first: change the shared library and publish it, then update each app, so modern and legacy apps stay on one schema.",
+      "Test against the real thing: integration tests on a real SQL Server catch what in-memory fakes miss.",
+      "Raise risks early, in writing, to the person who owns them."
     ],
     "more": "Background is on the",
     "more_intro": "intro",
