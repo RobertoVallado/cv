@@ -218,7 +218,7 @@ web/
     components/
       Language.svelte     Tech badge — SimpleIcons CDN, 50+ techs configured
     styles/
-      variables.scss      Color palette (VS Code Dark+: #1e1e1e editor, #252526 sidebar, #3794ff blue)
+      variables.scss      Color palette (Neovim Tokyo Night: #1a1b26 editor, #16161e neo-tree, #7aa2f7 blue)
       page-global.scss    Layout, sidebar, header, responsive
       link.scss           Buttons (.download-btn, .big-btn, .small-btn), links
       resume-main.scss    Home page resume section styles

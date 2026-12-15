@@ -1,5 +1,5 @@
-// Layout modelled on VS Code "Dark+": explorer side bar, tab strip,
-// editor area and a blue status bar. One breakpoint: 768px.
+// Layout modelled on Neovim (Tokyo Night): neo-tree side bar, bufferline,
+// numbered editor buffer, lualine status line. One breakpoint: 768px.
 $mobile: 768px;
 
 .app {
@@ -34,23 +34,13 @@ aside {
   .mobile-bar { display: none; }
 
   .aside-inner {
-    padding: 0 1.25rem 1.25rem;
+    padding: 1.5rem 1.25rem 1.25rem;
     margin: 0 auto;
     width: 100%;
     box-sizing: border-box;
     overflow-y: auto;
   }
 
-  .explorer-label {
-    margin: 0 -1.25rem 1rem;
-    padding: 0 1.25rem;
-    height: var(--header-height);
-    line-height: var(--header-height);
-    font-size: 0.7rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--text-color-dim);
-  }
 
   .aside-bottom {
     margin: 0 auto;
@@ -116,38 +106,48 @@ aside {
     }
   }
 
-  // Explorer-style list rows
-  .cv-pages-nav ul {
-    list-style: none;
-    padding: 0;
+  // neo-tree file list
+  .neo-tree {
     margin: 0 -1.25rem 1rem;
-    display: flex;
-    flex-direction: column;
+
+    .tree-root {
+      margin: 0 0 0.25rem;
+      padding: 0.2rem 1.25rem;
+      font-size: 0.8rem;
+      font-weight: bold;
+      color: var(--primary);
+      i { margin-right: 0.35rem; }
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+    }
 
     li {
-      border-left: 1px solid transparent;
-
       a {
-        color: var(--text-color);
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.22rem 1.25rem;
         font-size: 0.85rem;
-        display: block;
-        padding: 0.35rem 1.25rem;
-        letter-spacing: 0.02em;
+        color: var(--text-color);
+        white-space: nowrap;
       }
 
-      .nav-icon {
-        width: 1rem;
-        font-size: 0.8rem;
-        margin-right: 0.5rem;
-        color: var(--secondary);
-      }
+      .guide { color: var(--line-nr); }
+      .file-icon { width: 1rem; text-align: center; font-size: 0.8rem; color: var(--accent-function); }
+      .file-icon.yml { color: var(--accent-number); }
 
       &:hover { background: var(--background-hover); }
 
       &.is-active {
         background: var(--background-selected);
-        border-left-color: var(--primary-darker);
         a { color: var(--text-color-bright); }
+        .file-name { font-weight: bold; }
       }
     }
   }
@@ -201,11 +201,12 @@ header {
     color: var(--text-color-dim);
     border-right: 1px solid var(--border-color);
     white-space: nowrap;
-    i { color: var(--secondary); }
+    i { color: var(--accent-function); }
+    i.yml { color: var(--accent-number); }
     &.active-tab {
       background: var(--background);
       color: var(--text-color-bright);
-      box-shadow: inset 0 1px 0 var(--primary-darker);
+      box-shadow: inset 2px 0 0 var(--primary); // bufferline indicator ▎
     }
   }
 
@@ -248,32 +249,15 @@ main {
 }
 
 .page {
+  position: relative; // anchors the line-number gutter
   width: 85%;
-  max-width: 1000px;
+  max-width: calc(1000px + var(--gutter-width));
   margin: 0.5rem auto 2rem;
-  padding: 1.5rem;
+  padding: 1.5rem 1.5rem 1.5rem calc(var(--gutter-width) + 0.5rem);
   box-sizing: border-box;
   background-color: var(--background-card);
   display: flex;
   flex-direction: column;
-}
-
-// Status bar
-.statusbar {
-  flex-shrink: 0;
-  height: var(--statusbar-height);
-  background: var(--statusbar);
-  color: #ffffff;
-  font-size: 0.72rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 0.75rem;
-  i { margin-right: 0.25rem; }
-  .statusbar-right {
-    display: flex;
-    gap: 1rem;
-  }
 }
 
 /* ---------- Mobile ---------- */
@@ -352,10 +336,9 @@ main {
   }
 
   .page {
+    --gutter-width: 2.25rem;
     width: 100%;
     margin: 0;
-    padding: 1.25rem 1rem 2rem;
+    padding: 1.25rem 1rem 2rem calc(var(--gutter-width) + 0.25rem);
   }
-
-  .statusbar .hide-sm { display: none; }
 }
