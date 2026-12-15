@@ -4,7 +4,7 @@
 		<meta charset="utf-8" />
 		<link rel="icon" href="%sveltekit.assets%/favicon.png" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="theme-color" content="#080808" />
+		<meta name="theme-color" content="#011627" />
 		<!-- Colorscheme chosen with the hidden :colorscheme command (or ?colorscheme=name), applied before first paint -->
 		<script>
 			try {
@@ -12,7 +12,7 @@
 				var q = new URLSearchParams(location.search).get('colorscheme');
 				if (q && s.indexOf(q) > -1) localStorage.setItem('colorscheme', q);
 				var t = localStorage.getItem('colorscheme');
-				if (t && t !== 'moonfly' && s.indexOf(t) > -1) document.documentElement.dataset.theme = t;
+				if (t && t !== 'nightfly' && s.indexOf(t) > -1) document.documentElement.dataset.theme = t;
 			} catch (e) {}
 		</script>
 

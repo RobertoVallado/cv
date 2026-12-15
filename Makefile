@@ -39,7 +39,7 @@ pdf-fr:
 banner:
 	$(PYTHON) lib/make_banner.py
 
-# Moonfly favicon (favicon.png + favicon.ico)
+# Nightfly favicon (favicon.png + favicon.ico)
 favicon:
 	$(PYTHON) lib/make_favicon.py
 

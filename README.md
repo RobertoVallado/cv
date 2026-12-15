@@ -219,7 +219,7 @@ web/
     components/
       Language.svelte     Tech badge — SimpleIcons CDN, 50+ techs configured
     styles/
-      variables.scss      Color palettes (Neovim Moonfly default: #080808 editor, #121212 neo-tree, #80a0ff blue; others via :colorscheme)
+      variables.scss      Color palettes (Neovim Nightfly default: #011627 editor, #010e1a neo-tree, #82aaff blue; others via :colorscheme)
       page-global.scss    Layout, sidebar, header, responsive
       link.scss           Buttons (.download-btn, .big-btn, .small-btn), links
       resume-main.scss    Home page resume section styles

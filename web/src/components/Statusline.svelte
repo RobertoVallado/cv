@@ -2,7 +2,7 @@
   // lualine-style status line + Neovim command line.
   // Hidden keys (not advertised): j/k scroll, gg/G top/bottom, Ctrl-d/Ctrl-u half page,
   // ":" opens the command line -> :e <page>, :w (download), :q (home), :set lang=fr|en,
-  // :colorscheme moonfly|tokyonight|nightfly|carbonfox|cyberdream, :help.
+  // :colorscheme nightfly|moonfly|tokyonight|carbonfox|cyberdream, :help.
   import { onMount, tick } from 'svelte';
   import { goto } from '$app/navigation';
   import { locale, setLocale, LOCALES, type Locale } from '$lib/i18n';
@@ -16,8 +16,8 @@
     skills: '/skills', 'how-i-work': '/how-i-work', contact: '/contact', download: '/download',
   };
 
-  const DEFAULT_SCHEME = 'moonfly';
-  const SCHEMES = ['moonfly', 'tokyonight', 'nightfly', 'carbonfox', 'cyberdream'];
+  const DEFAULT_SCHEME = 'nightfly';
+  const SCHEMES = ['nightfly', 'moonfly', 'tokyonight', 'carbonfox', 'cyberdream'];
 
   function currentScheme() {
     return document.documentElement.dataset.theme || DEFAULT_SCHEME;

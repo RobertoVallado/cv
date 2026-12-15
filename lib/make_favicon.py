@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Generate the site favicon in the Neovim Moonfly style.
+"""Generate the site favicon in the Neovim Nightfly style.
 
-A rounded Moonfly square with a blue ">" prompt and a green block cursor,
+A rounded Nightfly square with a blue ">" prompt and a green block cursor,
 drawn large and downsampled so it stays crisp at 16px.
 
     python lib/make_favicon.py   # writes web/static/favicon.png and favicon.ico
@@ -12,11 +12,11 @@ from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# Moonfly (keep in sync with web/src/styles/variables.scss)
-BG = "#080808"
-BORDER = "#4a68b8"
-BLUE = "#80a0ff"
-GREEN = "#8cc85f"
+# Nightfly (keep in sync with web/src/styles/variables.scss)
+BG = "#011627"
+BORDER = "#4b6fbf"
+BLUE = "#82aaff"
+GREEN = "#a1cd5e"
 
 SIZE = 512
 SCALE = 4  # supersampling factor for smooth edges

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate the 1200x630 social preview image (og:image / twitter:image).
 
-Styled after Neovim with the Moonfly colorscheme to match the site:
+Styled after Neovim with the Nightfly colorscheme to match the site:
 neo-tree pane, bufferline tab, numbered buffer, "~" lines and a lualine
 status line. Name, headline and location come from resume.yml, so re-run
 this after changing basics:
@@ -16,23 +16,23 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# Moonfly palette (keep in sync with web/src/styles/variables.scss)
-BG = "#080808"
-BG_DARK = "#121212"
-SELECTED = "#1f2a44"
-STATUS_BG = "#1c1c1c"
-STATUS_MID = "#303030"
-LINE_NR = "#4e4e4e"
-TILDE = "#4a68b8"
-FG = "#eeeeee"
-FG_DARK = "#bdbdbd"
-DIM = "#9e9e9e"
-BLUE = "#80a0ff"
-CYAN = "#74b2ff"
-EMERALD = "#36c692"
-GREEN = "#8cc85f"
-ORANGE = "#de935f"
-COMMENT = "#808080"
+# Nightfly palette (keep in sync with web/src/styles/variables.scss)
+BG = "#011627"
+BG_DARK = "#010e1a"
+SELECTED = "#1d3b53"
+STATUS_BG = "#092236"
+STATUS_MID = "#1d3b53"
+LINE_NR = "#4b6479"
+TILDE = "#4b6fbf"
+FG = "#d6deeb"
+FG_DARK = "#bdc1c6"
+DIM = "#a1aab8"
+BLUE = "#82aaff"
+CYAN = "#87bcff"
+EMERALD = "#21c7a8"
+GREEN = "#a1cd5e"
+ORANGE = "#f78c6c"
+COMMENT = "#637777"
 
 # Short stack line shown under the headline
 STACK = ["C#", "ASP.NET Core", "Blazor", "Angular", "SQL Server"]
