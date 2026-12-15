@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Generate the site favicon in the Neovim Tokyo Night style.
+"""Generate the site favicon in the Neovim Moonfly style.
 
-A rounded Tokyo Night square with a blue ">" prompt and a green block cursor,
+A rounded Moonfly square with a blue ">" prompt and a green block cursor,
 drawn large and downsampled so it stays crisp at 16px.
 
     python lib/make_favicon.py   # writes web/static/favicon.png and favicon.ico
@@ -12,11 +12,11 @@ from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# Tokyo Night (keep in sync with web/src/styles/variables.scss)
-BG = "#1a1b26"
-BORDER = "#3d59a1"
-BLUE = "#7aa2f7"
-GREEN = "#9ece6a"
+# Moonfly (keep in sync with web/src/styles/variables.scss)
+BG = "#080808"
+BORDER = "#4a68b8"
+BLUE = "#80a0ff"
+GREEN = "#8cc85f"
 
 SIZE = 512
 SCALE = 4  # supersampling factor for smooth edges

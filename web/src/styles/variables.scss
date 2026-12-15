@@ -5,47 +5,119 @@
   --cmdline-height: 22px;
   --gutter-width: 3.25rem;
 
-  /* Neovim "Tokyo Night" (night) palette */
-  --primary: #7aa2f7;            /* blue */
-  --primary-darker: #3d59a1;     /* blue7 */
-  --primary-transparent: rgba(122, 162, 247, 0.1);
-  --primary-glow: 0 0 0 1px rgba(122, 162, 247, 0.35);
+  /* Neovim "Moonfly" palette (default). Other schemes below via :colorscheme */
+  --primary: #80a0ff;            /* blue */
+  --primary-darker: #4a68b8;
+  --primary-transparent: rgba(128, 160, 255, 0.1);
+  --primary-glow: 0 0 0 1px rgba(128, 160, 255, 0.35);
 
-  --secondary: #bb9af7;          /* magenta: headings, like markdown in nvim */
-  --secondary-darker: #9d7cd8;
-  --secondary-transparent: rgba(187, 154, 247, 0.1);
-  --secondary-glow: 0 0 0 1px rgba(187, 154, 247, 0.3);
+  --secondary: #36c692;          /* emerald: headings */
+  --secondary-darker: #36c692;
+  --secondary-transparent: rgba(54, 198, 146, 0.1);
+  --secondary-glow: 0 0 0 1px rgba(54, 198, 146, 0.3);
 
   /* Syntax accents, used sparingly */
-  --accent-string: #9ece6a;      /* green */
-  --accent-type: #2ac3de;        /* blue1 */
-  --accent-comment: #565f89;     /* decorative only: too faint for real text */
-  --accent-function: #7dcfff;    /* cyan */
-  --accent-number: #ff9e64;      /* orange */
+  --accent-string: #8cc85f;      /* green */
+  --accent-type: #79dac8;        /* turquoise */
+  --accent-comment: #808080;     /* decorative */
+  --accent-function: #74b2ff;    /* sky */
+  --accent-number: #de935f;      /* orange */
 
   /* Surfaces */
-  --background: #1a1b26;          /* editor */
-  --background-card: #1a1b26;
-  --background-sidebar: #16161e;  /* neo-tree */
-  --background-activity: #16161e;
-  --background-tabs: #16161e;     /* bufferline */
-  --background-hover: #292e42;    /* CursorLine */
-  --background-selected: #283457; /* Visual / selected tree row */
-  --selection: #2e3c64;
-  --statusbar: #7aa2f7;           /* lualine NORMAL mode block */
-  --statusline-bg: #1f2335;
-  --statusline-mid: #3b4261;
-  --line-nr: #4a5170;             /* decorative gutter numbers and ~ lines */
+  --background: #080808;          /* editor */
+  --background-card: #080808;
+  --background-sidebar: #121212;  /* neo-tree */
+  --background-activity: #121212;
+  --background-tabs: #121212;     /* bufferline */
+  --background-hover: #1c1c1c;    /* CursorLine */
+  --background-selected: #1f2a44; /* selected tree row */
+  --selection: #2c3a5a;
+  --statusbar: #80a0ff;           /* lualine NORMAL mode block */
+  --statusline-bg: #1c1c1c;
+  --statusline-mid: #303030;
+  --line-nr: #4e4e4e;             /* decorative gutter numbers and ~ lines */
 
   /* Text */
-  --text-color: #a9b1d6;
-  --text-color-dim: #9aa5ce;
-  --text-color-bright: #c0caf5;
+  --text-color: #bdbdbd;
+  --text-color-dim: #9e9e9e;
+  --text-color-bright: #eeeeee;
 
   /* UI */
   --button-radius: 2px;
-  --border-color: #292e42;
+  --border-color: #262626;
   --box-shadow: 0 0 0 1px var(--border-color);
 
   --font-family: 'Fira Mono', 'Consolas', 'Courier New', monospace;
+}
+
+/* ------------------------------------------------------------------
+   Alternate Neovim colorschemes, switched with the hidden
+   `:colorscheme <name>` command (stored in localStorage, applied as
+   <html data-theme="name"> before first paint, see app.html).
+   Moonfly above is the default.
+   ------------------------------------------------------------------ */
+
+$schemes: (
+  tokyonight: (
+    background: #1a1b26, sidebar: #16161e, hover: #292e42, selected: #283457, selection: #2e3c64,
+    statusline-bg: #1f2335, statusline-mid: #3b4261, line-nr: #4a5170, border: #292e42,
+    text: #a9b1d6, dim: #9aa5ce, bright: #c0caf5,
+    primary: #7aa2f7, primary-darker: #3d59a1, secondary: #bb9af7,
+    string: #9ece6a, type: #2ac3de, comment: #565f89, function: #7dcfff, number: #ff9e64,
+  ),
+  nightfly: (
+    background: #011627, sidebar: #010e1a, hover: #092236, selected: #1d3b53, selection: #1d3b53,
+    statusline-bg: #092236, statusline-mid: #1d3b53, line-nr: #4b6479, border: #1d3b53,
+    text: #bdc1c6, dim: #a1aab8, bright: #d6deeb,
+    primary: #82aaff, primary-darker: #4b6fbf, secondary: #21c7a8,
+    string: #a1cd5e, type: #7fdbca, comment: #637777, function: #87bcff, number: #f78c6c,
+  ),
+  carbonfox: (
+    background: #161616, sidebar: #0c0c0c, hover: #252525, selected: #2a3550, selection: #353535,
+    statusline-bg: #0c0c0c, statusline-mid: #353535, line-nr: #535353, border: #252525,
+    text: #dfdfe0, dim: #b6b8bb, bright: #f2f4f8,
+    primary: #78a9ff, primary-darker: #4a72c0, secondary: #33b1ff,
+    string: #25be6a, type: #08bdba, comment: #6e6f70, function: #33b1ff, number: #3ddbd9,
+  ),
+  cyberdream: (
+    background: #16181a, sidebar: #1e2124, hover: #3c4048, selected: #2a3a5a, selection: #3c4048,
+    statusline-bg: #1e2124, statusline-mid: #3c4048, line-nr: #5a6170, border: #3c4048,
+    text: #e5e7eb, dim: #a5adbb, bright: #ffffff,
+    primary: #5ea1ff, primary-darker: #3a6fc0, secondary: #5ef1ff,
+    string: #5eff6c, type: #5ef1ff, comment: #7b8496, function: #5ea1ff, number: #ffbd5e,
+  ),
+);
+
+@each $name, $c in $schemes {
+  :root[data-theme='#{$name}'] {
+    --primary: #{map-get($c, primary)};
+    --primary-darker: #{map-get($c, primary-darker)};
+    --primary-transparent: #{rgba(map-get($c, primary), 0.1)};
+    --primary-glow: 0 0 0 1px #{rgba(map-get($c, primary), 0.35)};
+    --secondary: #{map-get($c, secondary)};
+    --secondary-darker: #{map-get($c, secondary)};
+    --secondary-transparent: #{rgba(map-get($c, secondary), 0.1)};
+    --secondary-glow: 0 0 0 1px #{rgba(map-get($c, secondary), 0.3)};
+    --accent-string: #{map-get($c, string)};
+    --accent-type: #{map-get($c, type)};
+    --accent-comment: #{map-get($c, comment)};
+    --accent-function: #{map-get($c, function)};
+    --accent-number: #{map-get($c, number)};
+    --background: #{map-get($c, background)};
+    --background-card: #{map-get($c, background)};
+    --background-sidebar: #{map-get($c, sidebar)};
+    --background-activity: #{map-get($c, sidebar)};
+    --background-tabs: #{map-get($c, sidebar)};
+    --background-hover: #{map-get($c, hover)};
+    --background-selected: #{map-get($c, selected)};
+    --selection: #{map-get($c, selection)};
+    --statusbar: #{map-get($c, primary)};
+    --statusline-bg: #{map-get($c, statusline-bg)};
+    --statusline-mid: #{map-get($c, statusline-mid)};
+    --line-nr: #{map-get($c, line-nr)};
+    --text-color: #{map-get($c, text)};
+    --text-color-dim: #{map-get($c, dim)};
+    --text-color-bright: #{map-get($c, bright)};
+    --border-color: #{map-get($c, border)};
+  }
 }

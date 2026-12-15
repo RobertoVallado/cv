@@ -39,7 +39,7 @@ pdf-fr:
 banner:
 	$(PYTHON) lib/make_banner.py
 
-# Tokyo Night favicon (favicon.png + favicon.ico)
+# Moonfly favicon (favicon.png + favicon.ico)
 favicon:
 	$(PYTHON) lib/make_favicon.py
 
