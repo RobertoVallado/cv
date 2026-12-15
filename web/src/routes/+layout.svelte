@@ -12,6 +12,8 @@
   import '../styles/page-global.scss';
 
   import { t, locale, setLocale, LOCALES } from '$lib/i18n';
+  import Gutter from '../components/Gutter.svelte';
+  import Statusline from '../components/Statusline.svelte';
 
   export let data: { basics: any };
 
@@ -88,14 +90,18 @@
     },
   });
 
-  // Editor-tab label for the current page, e.g. /experience -> experience.md
+  // Buffer name for the current page, e.g. /experience -> experience.md
   $: tabName = path === '/' ? 'resume.yml' : `${path.replace(/^\/|\/$/g, '')}.md`;
 
-  $: navLinks = [
-    { key: 'nav.intro',        url: '/intro',        icon: 'fa-address-card' },
-    { key: 'nav.experience',   url: '/experience',   icon: 'fa-briefcase' },
-    { key: 'nav.achievements', url: '/achievements', icon: 'fa-star' },
-    { key: 'nav.skills',       url: '/skills',       icon: 'fa-code' },
+  // neo-tree rows: every page is a file in ~/cv
+  $: tree = [
+    { file: 'resume.yml',      url: '/',             key: 'nav.home' },
+    { file: 'intro.md',        url: '/intro',        key: 'nav.intro' },
+    { file: 'experience.md',   url: '/experience',   key: 'nav.experience' },
+    { file: 'achievements.md', url: '/achievements', key: 'nav.achievements' },
+    { file: 'skills.md',       url: '/skills',       key: 'nav.skills' },
+    { file: 'how-i-work.md',   url: '/how-i-work',   key: 'nav.how_i_work' },
+    { file: 'contact.md',      url: '/contact',      key: 'nav.contact' },
   ];
 </script>
 
@@ -119,7 +125,6 @@
       </button>
     </div>
     <div class="aside-inner" id="sidebar-panel">
-      <p class="explorer-label">Explorer</p>
       <a href="/" class="no-underline"><h1>{data.basics.name}</h1></a>
       <p class="job-title">{headline}</p>
       <ul class="socials">
@@ -131,22 +136,19 @@
           </li>
         {/each}
       </ul>
-      <nav class="cv-pages-nav">
+      <nav class="cv-pages-nav neo-tree" aria-label="Pages">
+        <p class="tree-root"><i class="fa-solid fa-folder-open"></i> ~/cv</p>
         <ul>
-          {#each navLinks as { key, url, icon }}
+          {#each tree as { file, url, key }, i}
             <li class:is-active={path === url}>
-              <a class="no-underline" href={url}>
-                <i class="nav-icon fa-solid {icon}"></i>{$t(key)}
+              <a class="no-underline" href={url} title={$t(key)} aria-label={$t(key)}
+                 aria-current={path === url ? 'page' : undefined}>
+                <span class="guide" aria-hidden="true">{i === tree.length - 1 ? '└╴' : '├╴'}</span>
+                <i class="file-icon {file.endsWith('.yml') ? 'fa-solid fa-gear yml' : 'fa-brands fa-markdown'}" aria-hidden="true"></i>
+                <span class="file-name">{file}</span>
               </a>
             </li>
           {/each}
-          {#if path !== '/'}
-            <li>
-              <a href="/" class="no-underline">
-                <i class="nav-icon fa-solid fa-home"></i>{$t('nav.home')}
-              </a>
-            </li>
-          {/if}
         </ul>
       </nav>
       <a href="/download" class="no-underline">
@@ -174,7 +176,7 @@
   <div class="content-wrapper">
     <header bind:this={header}>
       <div class="tab active-tab" aria-hidden="true">
-        <i class="fa-regular fa-file-lines"></i>{tabName}
+        <i class="{tabName.endsWith('.yml') ? 'fa-solid fa-gear yml' : 'fa-brands fa-markdown'}"></i>{tabName}
       </div>
       <div class="header-spacer"></div>
       <div class="nav-links">
@@ -195,17 +197,10 @@
     </header>
 
     <main bind:this={main}>
-      <div class="page"><slot /></div>
+      <div class="page"><Gutter /><slot /></div>
     </main>
 
-    <footer class="statusbar">
-      <span><i class="fa-solid fa-code-branch"></i> main</span>
-      <span class="statusbar-right">
-        <span>{$locale.toUpperCase()}</span>
-        <span class="hide-sm">UTF-8</span>
-        <span class="hide-sm">Québec, QC</span>
-      </span>
-    </footer>
+    <Statusline {main} fileName={tabName} />
   </div>
 </div>
 

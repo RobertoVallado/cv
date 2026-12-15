@@ -89,7 +89,7 @@
   }
   .badge-current {
     font-size: 0.65rem; font-weight: 600; letter-spacing: 0.05em;
-    text-transform: uppercase; background: var(--statusbar); color: #ffffff;
+    text-transform: uppercase; background: var(--accent-string); color: var(--background-sidebar);
     padding: 0.1rem 0.45rem; border-radius: 99px;
   }
   .highlights {

@@ -8,7 +8,8 @@
     "home": "Home",
     "download": "Download CV",
     "send_message": "Send me a message",
-    "view_source": "View CV source on GitHub"
+    "view_source": "View CV source on GitHub",
+    "how_i_work": "How I work"
   },
   "intro": {
     "page_title": "Roberto Vallado | Full-Stack .NET Developer | Application Security",
@@ -146,7 +147,7 @@
     "more_intro": "intro",
     "more_mid": "page and results on the",
     "more_achievements": "achievements",
-    "more_end": "page. Or just",
+    "more_end": " page. Or just",
     "more_contact": "get in touch"
   }
 }

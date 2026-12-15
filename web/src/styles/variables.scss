@@ -1,45 +1,50 @@
 :root {
-  --header-height: 2.5rem;
+  --header-height: 2.25rem;
   --sidebar-width: 18rem;
-  --statusbar-height: 22px;
-  --mobile-bp: 768px; /* reference only: SCSS media queries use 768px */
+  --statusbar-height: 24px;
+  --cmdline-height: 22px;
+  --gutter-width: 3.25rem;
 
-  /* VS Code "Dark+" palette, keeping the blue identity in readable shades */
-  --primary: #3794ff;            /* link blue */
-  --primary-darker: #007fd4;     /* focus border */
-  --primary-transparent: rgba(55, 148, 255, 0.1);
-  --primary-glow: 0 0 0 1px rgba(55, 148, 255, 0.35);
+  /* Neovim "Tokyo Night" (night) palette */
+  --primary: #7aa2f7;            /* blue */
+  --primary-darker: #3d59a1;     /* blue7 */
+  --primary-transparent: rgba(122, 162, 247, 0.1);
+  --primary-glow: 0 0 0 1px rgba(122, 162, 247, 0.35);
 
-  --secondary: #569cd6;          /* keyword blue */
-  --secondary-darker: #3a7bbf;
-  --secondary-transparent: rgba(86, 156, 214, 0.1);
-  --secondary-glow: 0 0 0 1px rgba(86, 156, 214, 0.3);
+  --secondary: #bb9af7;          /* magenta: headings, like markdown in nvim */
+  --secondary-darker: #9d7cd8;
+  --secondary-transparent: rgba(187, 154, 247, 0.1);
+  --secondary-glow: 0 0 0 1px rgba(187, 154, 247, 0.3);
 
-  /* Syntax-style accents, used sparingly */
-  --accent-string: #ce9178;
-  --accent-type: #4ec9b0;
-  --accent-comment: #6a9955;
-  --accent-function: #dcdcaa;
+  /* Syntax accents, used sparingly */
+  --accent-string: #9ece6a;      /* green */
+  --accent-type: #2ac3de;        /* blue1 */
+  --accent-comment: #565f89;     /* decorative only: too faint for real text */
+  --accent-function: #7dcfff;    /* cyan */
+  --accent-number: #ff9e64;      /* orange */
 
   /* Surfaces */
-  --background: #1e1e1e;          /* editor */
-  --background-card: #1e1e1e;     /* page sits on the editor */
-  --background-sidebar: #252526;  /* explorer side bar */
-  --background-activity: #333333;
-  --background-tabs: #2d2d2d;     /* tab strip */
-  --background-hover: #2a2d2e;    /* list hover */
-  --background-selected: #04395e; /* list active selection */
-  --selection: #264f78;
-  --statusbar: #007acc;
+  --background: #1a1b26;          /* editor */
+  --background-card: #1a1b26;
+  --background-sidebar: #16161e;  /* neo-tree */
+  --background-activity: #16161e;
+  --background-tabs: #16161e;     /* bufferline */
+  --background-hover: #292e42;    /* CursorLine */
+  --background-selected: #283457; /* Visual / selected tree row */
+  --selection: #2e3c64;
+  --statusbar: #7aa2f7;           /* lualine NORMAL mode block */
+  --statusline-bg: #1f2335;
+  --statusline-mid: #3b4261;
+  --line-nr: #4a5170;             /* decorative gutter numbers and ~ lines */
 
   /* Text */
-  --text-color: #d4d4d4;
-  --text-color-dim: #9d9d9d;
-  --text-color-bright: #ffffff;
+  --text-color: #a9b1d6;
+  --text-color-dim: #9aa5ce;
+  --text-color-bright: #c0caf5;
 
   /* UI */
   --button-radius: 2px;
-  --border-color: #3c3c3c;
+  --border-color: #292e42;
   --box-shadow: 0 0 0 1px var(--border-color);
 
   --font-family: 'Fira Mono', 'Consolas', 'Courier New', monospace;
