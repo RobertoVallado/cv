@@ -4,7 +4,17 @@
 		<meta charset="utf-8" />
 		<link rel="icon" href="/favicon.png" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="theme-color" content="#1e1e1e" />
+		<meta name="theme-color" content="#011627" />
+		<!-- Colorscheme chosen with the hidden :colorscheme command (or ?colorscheme=name), applied before first paint -->
+		<script>
+			try {
+				var s = ['tokyonight', 'moonfly', 'nightfly', 'carbonfox', 'cyberdream'];
+				var q = new URLSearchParams(location.search).get('colorscheme');
+				if (q && s.indexOf(q) > -1) localStorage.setItem('colorscheme', q);
+				var t = localStorage.getItem('colorscheme');
+				if (t && t !== 'nightfly' && s.indexOf(t) > -1) document.documentElement.dataset.theme = t;
+			} catch (e) {}
+		</script>
 
 		<!-- Author & robots -->
 		<meta name="author" content="Roberto Vallado">
@@ -35,27 +45,27 @@
 
 		<!-- Per-page title, description, canonical, and structured data injected here -->
 		
-		<link rel="modulepreload" href="/_app/immutable/entry/start.egB6a8gT.js">
-		<link rel="modulepreload" href="/_app/immutable/chunks/Cu0oQe_3.js">
-		<link rel="modulepreload" href="/_app/immutable/chunks/yxjTN3l0.js">
+		<link rel="modulepreload" href="/_app/immutable/entry/start.BHFoYWuB.js">
+		<link rel="modulepreload" href="/_app/immutable/chunks/CmU7K9vU.js">
+		<link rel="modulepreload" href="/_app/immutable/chunks/BeB6izh9.js">
 		<link rel="modulepreload" href="/_app/immutable/chunks/D0iwhpLH.js">
-		<link rel="modulepreload" href="/_app/immutable/chunks/86_dp8N8.js">
-		<link rel="modulepreload" href="/_app/immutable/entry/app.ilwubt3L.js">
+		<link rel="modulepreload" href="/_app/immutable/chunks/CFOz56QD.js">
+		<link rel="modulepreload" href="/_app/immutable/entry/app.CRwFoU2K.js">
 		<link rel="modulepreload" href="/_app/immutable/chunks/IHki7fMi.js">
 	</head>
 	<body data-sveltekit-preload-data="hover">
 		<div style="display: contents">
 			<script>
 				{
-					__sveltekit_xbeawm = {
+					__sveltekit_t4gool = {
 						base: ""
 					};
 
 					const element = document.currentScript.parentElement;
 
 					Promise.all([
-						import("/_app/immutable/entry/start.egB6a8gT.js"),
-						import("/_app/immutable/entry/app.ilwubt3L.js")
+						import("/_app/immutable/entry/start.BHFoYWuB.js"),
+						import("/_app/immutable/entry/app.CRwFoU2K.js")
 					]).then(([kit, app]) => {
 						kit.start(app, element);
 					});
