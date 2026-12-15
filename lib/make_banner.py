@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate the 1200x630 social preview image (og:image / twitter:image).
 
-Styled after Neovim with the Tokyo Night colorscheme to match the site:
+Styled after Neovim with the Moonfly colorscheme to match the site:
 neo-tree pane, bufferline tab, numbered buffer, "~" lines and a lualine
 status line. Name, headline and location come from resume.yml, so re-run
 this after changing basics:
@@ -16,23 +16,23 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# Tokyo Night palette (keep in sync with web/src/styles/variables.scss)
-BG = "#1a1b26"
-BG_DARK = "#16161e"
-SELECTED = "#283457"
-STATUS_BG = "#1f2335"
-STATUS_MID = "#3b4261"
-LINE_NR = "#4a5170"
-TILDE = "#3d59a1"
-FG = "#c0caf5"
-FG_DARK = "#a9b1d6"
-DIM = "#9aa5ce"
-BLUE = "#7aa2f7"
-CYAN = "#7dcfff"
-MAGENTA = "#bb9af7"
-GREEN = "#9ece6a"
-ORANGE = "#ff9e64"
-COMMENT = "#565f89"
+# Moonfly palette (keep in sync with web/src/styles/variables.scss)
+BG = "#080808"
+BG_DARK = "#121212"
+SELECTED = "#1f2a44"
+STATUS_BG = "#1c1c1c"
+STATUS_MID = "#303030"
+LINE_NR = "#4e4e4e"
+TILDE = "#4a68b8"
+FG = "#eeeeee"
+FG_DARK = "#bdbdbd"
+DIM = "#9e9e9e"
+BLUE = "#80a0ff"
+CYAN = "#74b2ff"
+EMERALD = "#36c692"
+GREEN = "#8cc85f"
+ORANGE = "#de935f"
+COMMENT = "#808080"
 
 # Short stack line shown under the headline
 STACK = ["C#", "ASP.NET Core", "Blazor", "Angular", "SQL Server"]
@@ -161,7 +161,7 @@ def main():
     rows.append(([("# curriculum vitae", COMMENT)], comment_font, 46))
     rows.append(([(name, FG)], name_font, 96))
     for line in wrap(d, headline, head_font, max_w):
-        rows.append(([(line, MAGENTA)], head_font, 46))
+        rows.append(([(line, EMERALD)], head_font, 46))
     rows.append((None, None, 22))
     stack = STACK + ([location] if location else [])
     for line in wrap(d, stack, stack_font, max_w):

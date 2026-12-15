@@ -1,7 +1,8 @@
 <script lang="ts">
   // lualine-style status line + Neovim command line.
   // Hidden keys (not advertised): j/k scroll, gg/G top/bottom, Ctrl-d/Ctrl-u half page,
-  // ":" opens the command line -> :e <page>, :w (download), :q (home), :set lang=fr|en, :help.
+  // ":" opens the command line -> :e <page>, :w (download), :q (home), :set lang=fr|en,
+  // :colorscheme moonfly|tokyonight|nightfly|carbonfox|cyberdream, :help.
   import { onMount, tick } from 'svelte';
   import { goto } from '$app/navigation';
   import { locale, setLocale, LOCALES, type Locale } from '$lib/i18n';
@@ -14,6 +15,21 @@
     intro: '/intro', experience: '/experience', achievements: '/achievements',
     skills: '/skills', 'how-i-work': '/how-i-work', contact: '/contact', download: '/download',
   };
+
+  const DEFAULT_SCHEME = 'moonfly';
+  const SCHEMES = ['moonfly', 'tokyonight', 'nightfly', 'carbonfox', 'cyberdream'];
+
+  function currentScheme() {
+    return document.documentElement.dataset.theme || DEFAULT_SCHEME;
+  }
+  function setScheme(name: string) {
+    const root = document.documentElement;
+    if (name === DEFAULT_SCHEME) delete root.dataset.theme;
+    else root.dataset.theme = name;
+    try { localStorage.setItem('colorscheme', name); } catch { /* private mode */ }
+    const bg = getComputedStyle(root).getPropertyValue('--background').trim();
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bg);
+  }
 
   let mode: 'NORMAL' | 'COMMAND' = 'NORMAL';
   let cmd = '';
@@ -63,8 +79,13 @@
         else message = `E518: Unknown option: ${args[0] || ''}`;
         break;
       }
+      case 'colo': case 'colorscheme':
+        if (!arg) message = currentScheme();
+        else if (SCHEMES.includes(arg)) { setScheme(arg); message = ''; }
+        else message = `E185: Cannot find color scheme '${arg}'`;
+        break;
       case 'h': case 'help':
-        message = 'j/k scroll · gg/G top/bottom · :e experience · :w download · :set lang=fr · :q home';
+        message = `j/k scroll · gg/G top/bottom · :e experience · :w download · :set lang=fr · :q home · :colo ${SCHEMES.join('|')}`;
         break;
       case '': message = ''; break;
       default:
@@ -218,7 +239,7 @@
 
   .cmdline {
     flex-shrink: 0;
-    height: var(--cmdline-height);
+    min-height: var(--cmdline-height); // grows for long messages like :help
     display: flex;
     align-items: center;
     padding: 0 0.6rem;
@@ -237,7 +258,8 @@
       padding: 0;
       caret-color: var(--text-color-bright);
     }
-    .msg.error { color: #f7768e; }
+    .msg { padding: 0.15rem 0; line-height: 1.4; }
+    .msg.error { color: #ff5454; }
   }
 
   @media (max-width: 768px) {
