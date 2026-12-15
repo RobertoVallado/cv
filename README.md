@@ -40,6 +40,7 @@ Push to `main` → GitHub Actions builds both PDFs and deploys the site. Done.
 |---|---|---|
 | Name, headline, email, links | `resume.yml` → `basics` | Sidebar, home page, PDF header |
 | Social preview image | `make banner` (`lib/make_banner.py`, reads `basics`) | `web/static/banner.png` (og:image) — re-run after changing the headline |
+| Favicon | `make favicon` (`lib/make_favicon.py`) | `web/static/favicon.png`, `favicon.ico` |
 | Personal summary (EN) | `resume.yml` → `personal-statement` | Home page, PDF |
 | Personal summary (FR) | `resume.yml` → `personal-statement-fr` | Home page (FR), FR PDF |
 | Job history (EN) | `resume.yml` → `work[].highlights` | Home page, Experience page, PDF |

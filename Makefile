@@ -1,4 +1,4 @@
-.PHONY: all install validate pdf pdf-en pdf-fr banner clean clean_tex web web_dev
+.PHONY: all install validate pdf pdf-en pdf-fr banner favicon clean clean_tex web web_dev
 
 PYTHON     := $(shell which python3 2>/dev/null || which python)
 REQUIREMENTS := lib/requirements.txt
@@ -38,6 +38,10 @@ pdf-fr:
 # Social preview image (og:image) from resume.yml basics
 banner:
 	$(PYTHON) lib/make_banner.py
+
+# Tokyo Night favicon (favicon.png + favicon.ico)
+favicon:
+	$(PYTHON) lib/make_favicon.py
 
 # Clean everything
 clean: clean_tex
