@@ -76,8 +76,20 @@
     status = Object.fromEntries(INVENTORY.map((i) => [i.host, 'checking' as Status]));
     INVENTORY.forEach((i) => probe(i.host));
   }
-  function closeInventory() { inventoryOpen = false; }
+  function closeInventory() { inventoryOpen = false; filesOpen = false; }
+
+  // bare :e / :ls opens a numbered file picker in the same pane
+  let filesOpen = false;
+  function openFiles() { inventoryOpen = false; message = ''; filesOpen = true; }
+  function openFile(index: number) {
+    const f = FILES[index];
+    if (!f) return;
+    const page = resolvePage(f);
+    closeInventory();
+    if (page) { goto(page.url); message = `"${page.file}"`; }
+  }
   function openItem(index: number) {
+    if (filesOpen) { openFile(index); return; }
     const item = INVENTORY[index];
     if (item) window.open(`https://${item.host}`, '_blank', 'noopener');
   }
@@ -114,14 +126,14 @@
     const arg = args.join(' ').toLowerCase().replace(/\.md$/, '');
     switch (name) {
       case 'e': case 'e!': case 'edit': case 'o': case 'open': case 'tabe': case 'tabedit': case 'sp': case 'vs': {
-        if (!arg) { message = `E32: No file name. Try :e ${fileList}`; break; }
+        if (!arg) { openFiles(); break; }
         const page = resolvePage(arg);
         if (page) { goto(page.url); message = `"${page.file}"`; }
         else message = `E447: Can't find file "${args.join(' ')}". Try :e ${fileList}`;
         break;
       }
       case 'ls': case 'files': case 'buffers':
-        message = FILES.join('  ');
+        openFiles();
         break;
       case 'w': case 'write': case 'wq': case 'x':
         goto('/download'); message = '"cv.pdf" written';
@@ -153,7 +165,7 @@
   }
 
   async function openCmdline() {
-    inventoryOpen = false;
+    inventoryOpen = false; filesOpen = false;
     mode = 'COMMAND'; cmd = ''; message = '';
     await tick(); input?.focus();
   }
@@ -168,6 +180,7 @@
 
   // Tab completes the file name after :e, or the scheme after :colo
   function complete() {
+    if (/^\s*\S+$/.test(cmd)) cmd += ' ';
     const m = cmd.match(/^(\s*\S+\s+)(\S*)$/);
     if (!m) return;
     const verb = m[1].trim().toLowerCase();
@@ -188,7 +201,7 @@
 
   function onKey(e: KeyboardEvent) {
     if (mode === 'COMMAND' || typing(e.target) || e.altKey || e.metaKey) return;
-    if (inventoryOpen && !e.ctrlKey) {
+    if ((inventoryOpen || filesOpen) && !e.ctrlKey) {
       // like Neovim's "Press ENTER or type command to continue"
       if (/^[1-9]$/.test(e.key)) { e.preventDefault(); openItem(Number(e.key) - 1); return; }
       if (e.key === ':') { e.preventDefault(); openCmdline(); return; }
@@ -250,6 +263,23 @@
   <span class="sec pos">{position}</span>
   <span class="sec mode right">{$locale.toUpperCase()}</span>
 </footer>
+
+{#if filesOpen}
+  <div class="pager" role="dialog" aria-label="Files">
+    <div class="pager-title">:ls</div>
+    <ol class="inventory files">
+      {#each FILES as f, i}
+        <li>
+          <span class="idx">{i + 1}</span>
+          <span class="dot">{fileName === f ? '%a' : ''}</span>
+          <a href={resolvePage(f)?.url ?? '/'} on:click|preventDefault={() => openFile(i)}>{f}</a>
+          <span class="label">:e {f.replace(/\.md$/, '')}</span>
+        </li>
+      {/each}
+    </ol>
+    <button class="press-enter" on:click={closeInventory}>Type a number to open, or press ENTER to continue</button>
+  </div>
+{/if}
 
 {#if inventoryOpen}
   <div class="pager" role="dialog" aria-label="Inventory">
@@ -379,6 +409,7 @@
     font-size: 0.8rem;
     color: var(--text-color);
     .pager-title { color: var(--text-color-dim); margin-bottom: 0.35rem; }
+    .files .dot { color: var(--accent-string); }
     .inventory {
       list-style: none;
       margin: 0;
