@@ -119,7 +119,14 @@
         openInventory();
         break;
       case 'h': case 'help':
-        message = `j/k scroll · gg/G top/bottom · :e experience · :w download · :set lang=fr · :q home · :colo ${SCHEMES.join('|')}`;
+        message = [
+          ':e <file>      open a page: intro, experience, achievements, skills, how-i-work, contact',
+          ':w             download the PDF',
+          ':set lang=fr   or lang=en',
+          ':q             back home',
+          `:colo <name>   ${SCHEMES.join(', ')}`,
+          'j/k  gg/G      scroll, top, bottom',
+        ].join('\n');
         break;
       case '': message = ''; break;
       default:
@@ -318,7 +325,7 @@
       padding: 0;
       caret-color: var(--text-color-bright);
     }
-    .msg { padding: 0.15rem 0; line-height: 1.4; }
+    .msg { padding: 0.15rem 0; line-height: 1.4; white-space: pre-wrap; }
     .msg.error { color: #ff5454; }
   }
 
