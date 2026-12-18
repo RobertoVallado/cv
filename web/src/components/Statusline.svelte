@@ -11,12 +11,6 @@
   export let main: HTMLElement | null = null;
   export let fileName = 'resume.yml';
 
-  const PAGES: Record<string, string> = {
-    resume: '/', 'resume.yml': '/', index: '/', home: '/',
-    intro: '/intro', experience: '/experience', achievements: '/achievements',
-    skills: '/skills', 'how-i-work': '/how-i-work', contact: '/contact', download: '/download',
-  };
-
   const DEFAULT_SCHEME = 'nightfly';
   const SCHEMES = ['nightfly', 'moonfly', 'tokyonight', 'carbonfox', 'cyberdream'];
 
@@ -92,12 +86,6 @@
     const [name, ...args] = raw.trim().toLowerCase().split(/\s+/);
     const arg = args.join(' ').replace(/\.md$/, '');
     switch (name) {
-      case 'e': case 'edit': case 'o': case 'open': {
-        const url = PAGES[arg];
-        if (url) { goto(url); message = `"${arg.includes('.') ? arg : arg + '.md'}"`; }
-        else message = `E32: No file name. Try :e intro|experience|achievements|skills|how-i-work|contact`;
-        break;
-      }
       case 'w': case 'write': case 'wq': case 'x':
         goto('/download'); message = '"cv.pdf" written';
         break;
@@ -120,7 +108,6 @@
         break;
       case 'h': case 'help':
         message = [
-          ':e <file>      open a page: intro, experience, achievements, skills, how-i-work, contact',
           ':w             download the PDF',
           ':set lang=fr   or lang=en',
           ':q             back home',
