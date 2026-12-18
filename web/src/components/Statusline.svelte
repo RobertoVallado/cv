@@ -89,13 +89,13 @@
 
   // ---- commands
   function run(raw: string) {
-    const [name, ...args] = raw.trim().split(/\s+/);
+    const [name, ...args] = raw.trim().toLowerCase().split(/\s+/);
     const arg = args.join(' ').replace(/\.md$/, '');
     switch (name) {
       case 'e': case 'edit': case 'o': case 'open': {
         const url = PAGES[arg];
         if (url) { goto(url); message = `"${arg.includes('.') ? arg : arg + '.md'}"`; }
-        else message = `E32: No file name: ${arg || '(empty)'}`;
+        else message = `E32: No file name. Try :e intro|experience|achievements|skills|how-i-work|contact`;
         break;
       }
       case 'w': case 'write': case 'wq': case 'x':
