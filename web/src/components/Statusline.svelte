@@ -17,6 +17,26 @@
     skills: '/skills', 'how-i-work': '/how-i-work', contact: '/contact', download: '/download',
   };
 
+  // the files shown in the neo-tree, for :e completion and messages
+  const FILES = ['resume.yml', 'intro.md', 'experience.md', 'achievements.md', 'skills.md', 'how-i-work.md', 'contact.md'];
+  const fileList = FILES.map((f) => f.replace(/\.md$/, '')).join('|');
+
+  // forgiving: case, ~/cv/ or ./ prefixes, trailing .md/.yml, unique prefixes (":e exp")
+  function resolvePage(raw: string): { url: string; file: string } | null {
+    const key = raw.toLowerCase().replace(/^(~\/)?(cv\/)?(\.\/)?/, '').replace(/\.(md|yml)$/, '');
+    if (!key) return null;
+    let hit = Object.keys(PAGES).find((k) => k === key);
+    if (!hit) {
+      const prefixed = Object.keys(PAGES).filter((k) => k.startsWith(key));
+      const urls = new Set(prefixed.map((k) => PAGES[k]));
+      if (urls.size === 1) hit = prefixed[0];
+    }
+    if (!hit) return null;
+    const url = PAGES[hit];
+    const file = url === '/' ? 'resume.yml' : `${url.slice(1)}.md`;
+    return { url, file };
+  }
+
   const DEFAULT_SCHEME = 'nightfly';
   const SCHEMES = ['nightfly', 'moonfly', 'tokyonight', 'carbonfox', 'cyberdream'];
 
@@ -89,15 +109,20 @@
 
   // ---- commands
   function run(raw: string) {
-    const [name, ...args] = raw.trim().split(/\s+/);
-    const arg = args.join(' ').replace(/\.md$/, '');
+    const [first = '', ...args] = raw.trim().replace(/^:+/, '').split(/\s+/);
+    const name = first.toLowerCase();
+    const arg = args.join(' ').toLowerCase().replace(/\.md$/, '');
     switch (name) {
-      case 'e': case 'edit': case 'o': case 'open': {
-        const url = PAGES[arg];
-        if (url) { goto(url); message = `"${arg.includes('.') ? arg : arg + '.md'}"`; }
-        else message = `E32: No file name: ${arg || '(empty)'}`;
+      case 'e': case 'e!': case 'edit': case 'o': case 'open': case 'tabe': case 'tabedit': case 'sp': case 'vs': {
+        if (!arg) { message = `E32: No file name. Try :e ${fileList}`; break; }
+        const page = resolvePage(arg);
+        if (page) { goto(page.url); message = `"${page.file}"`; }
+        else message = `E447: Can't find file "${args.join(' ')}". Try :e ${fileList}`;
         break;
       }
+      case 'ls': case 'files': case 'buffers':
+        message = FILES.join('  ');
+        break;
       case 'w': case 'write': case 'wq': case 'x':
         goto('/download'); message = '"cv.pdf" written';
         break;
@@ -119,7 +144,7 @@
         openInventory();
         break;
       case 'h': case 'help':
-        message = `j/k scroll · gg/G top/bottom · :e experience · :w download · :set lang=fr · :q home · :colo ${SCHEMES.join('|')}`;
+        message = `j/k scroll · gg/G top/bottom · :e ${fileList} · :ls · :w download · :set lang=fr|en · :q home · :colo ${SCHEMES.join('|')}`;
         break;
       case '': message = ''; break;
       default:
@@ -136,8 +161,24 @@
 
   function onCmdKey(e: KeyboardEvent) {
     if (e.key === 'Enter') { e.preventDefault(); const c = cmd; closeCmdline(); run(c); }
+    else if (e.key === 'Tab') { e.preventDefault(); complete(); }
     else if (e.key === 'Escape') { e.preventDefault(); closeCmdline(); }
     else if (e.key === 'Backspace' && cmd === '') { e.preventDefault(); closeCmdline(); }
+  }
+
+  // Tab completes the file name after :e, or the scheme after :colo
+  function complete() {
+    const m = cmd.match(/^(\s*\S+\s+)(\S*)$/);
+    if (!m) return;
+    const verb = m[1].trim().toLowerCase();
+    const pool = ['colo', 'colorscheme'].includes(verb) ? SCHEMES
+      : ['e', 'e!', 'edit', 'o', 'open', 'tabe', 'tabedit', 'sp', 'vs'].includes(verb) ? FILES : [];
+    const partial = m[2].toLowerCase();
+    const matches = pool.filter((x) => x.startsWith(partial));
+    if (!matches.length) return;
+    // cycle through matches on repeated Tab
+    const i = matches.indexOf(partial);
+    cmd = m[1] + matches[(i + 1) % matches.length];
   }
 
   function typing(target: EventTarget | null) {
@@ -238,6 +279,7 @@
       on:blur={() => mode === 'COMMAND' && closeCmdline()}
       aria-label="Command"
       autocomplete="off"
+      autocapitalize="off"
       spellcheck="false"
     />
   {:else}
