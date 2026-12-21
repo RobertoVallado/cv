@@ -4,6 +4,8 @@ Personal CV system with a single source of truth and bilingual (EN/FR) output ac
 
 **Live site:** [cv.robertovallado.dev](https://cv.robertovallado.dev)
 
+Forked from [lissy93/cv](https://github.com/Lissy93/cv) by Alicia Sykes (MIT), and extended with bilingual EN/FR output and a YAML single source of truth.
+
 ---
 
 ## System overview
