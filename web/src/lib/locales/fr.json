@@ -19,7 +19,7 @@
     "p0": "Depuis six ans, je livre des logiciels en production avec C#, ASP.NET Core, Blazor, Angular et SQL Server, des fonctionnalités jusqu'aux pipelines qui les déploient. Je travaille aujourd'hui sur une plateforme de microservices .NET 9 chez un fabricant dentaire (applications Blazor, packages NuGet partagés, événements RabbitMQ, Keycloak, Azure DevOps), en parallèle d'un système legacy .NET Framework / WCF qui fait encore tourner une partie des opérations.",
     "p1": "L'essentiel de mon impact vient du travail dont toute l'équipe dépend. Quand le même problème apparaît dans plusieurs applications, je cherche la cause commune et je la corrige une seule fois, dans la bibliothèque partagée ou le pipeline, puis je mesure le résultat et je le documente pour que d'autres puissent le refaire. C'est ainsi qu'une requête lente a perdu 99 % de ses lectures de tables, et que 27 repos ont maintenant des numéros de build toujours croissants.",
     "p2": "La sécurité fait partie du travail, pas d'un à-côté. Je vérifie les permissions côté serveur, je contrôle l'appartenance de chaque fichier demandé et je garde le contrôle de ce que nos dépendances apportent. Chez SSM Innovation Centre, j'ai mis en place un pipeline SBOM et des pistes d'audit pour la conformité. Je signale des vulnérabilités sur Bugcrowd, je détiens une AEC en développement d'applications sécuritaires du Cégep Limoilou et je poursuis un DEC en techniques de l'informatique (gestion de réseaux) ainsi que le CCNA.",
-    "p3": "Chez SSM, j'ai aussi assuré la direction technique de l'équipe : décisions d'architecture, normes de code et livraison sur plusieurs projets en parallèle, mentorat de quatre développeurs, et responsabilité du CI/CD et des tests sans équipe QA ni DevOps dédiée. En parallèle, j'ai enseigné pendant un an le développement d'applications web et d'affaires au Collège Sault. Basé à Québec ; je travaille en français, en anglais, en espagnol et en portugais."
+    "p3": "Chez SSM, j'ai aussi assuré la direction technique de l'équipe: décisions d'architecture, normes de code et livraison sur plusieurs projets en parallèle, mentorat de quatre développeurs, et responsabilité du CI/CD et des tests sans équipe QA ni DevOps dédiée. En parallèle, j'ai enseigné pendant un an le développement d'applications web et d'affaires au Collège Sault. Basé à Québec; je travaille en français, en anglais, en espagnol et en portugais."
   },
   "experience": {
     "page_title": "Roberto Vallado | CV | Expérience",
@@ -50,7 +50,7 @@
       },
       {
         "skill": "Mentorat et revues",
-        "desc": "Mentorat de quatre développeurs par les revues de code et le pair programming ; rédaction de la documentation et des guides que l'équipe réutilise."
+        "desc": "Mentorat de quatre développeurs par les revues de code et le pair programming; rédaction de la documentation et des guides que l'équipe réutilise."
       },
       {
         "skill": "Communication claire",
@@ -110,7 +110,7 @@
     "page_title": "Roberto Vallado | CV | Contact",
     "h1": "Contact",
     "intro": "Toujours partant pour parler .NET, sécurité applicative et plateforme.",
-    "email_label": "La meilleure façon de me joindre est par courriel :",
+    "email_label": "La meilleure façon de me joindre est par courriel:",
     "reveal": "Afficher l'adresse courriel",
     "thanks": "Merci de votre visite.",
     "learn_more": "Vous pouvez en apprendre plus sur moi sur la page",
@@ -131,16 +131,16 @@
   "ideal_role": {
     "page_title": "Roberto Vallado | CV | Ma façon de travailler",
     "h1": "Ma façon de travailler",
-    "p0": "Le fil conducteur de mon travail : je ne m'arrête pas au ticket. Je trouve la cause commune, je la corrige une seule fois pour toutes les applications, je mesure le résultat et je le documente pour que l'équipe puisse le refaire.",
+    "p0": "Le fil conducteur de mon travail: je ne m'arrête pas au ticket. Je trouve la cause commune, je la corrige une seule fois pour toutes les applications, je mesure le résultat et je le documente pour que l'équipe puisse le refaire.",
     "p1": "Les mêmes principes s'appliquent, que je sois dans un microservice .NET 9 ou dans une page WebForms legacy.",
     "values_title": "Principes",
     "values_sub": "Ce que je choisis encore et encore, dans chaque équipe",
     "values": [
-      "Corriger au bon niveau : une seule fois, dans la bibliothèque partagée ou le pipeline, jamais application par application.",
-      "Mesurer plutôt que deviner : plans d'exécution, profiling et mesures avant/après.",
-      "Défense en profondeur : les vérifications côté client servent l'expérience, l'API vérifie de nouveau.",
-      "Le code partagé d'abord : modifier et publier la bibliothèque partagée, puis mettre à jour chaque application, pour garder applications modernes et legacy sur un même schéma.",
-      "Tester contre le vrai système : des tests d'intégration sur un vrai SQL Server attrapent ce que les mocks en mémoire ratent.",
+      "Corriger au bon niveau: une seule fois, dans la bibliothèque partagée ou le pipeline, jamais application par application.",
+      "Mesurer plutôt que deviner: plans d'exécution, profiling et mesures avant/après.",
+      "Défense en profondeur: les vérifications côté client servent l'expérience, l'API vérifie de nouveau.",
+      "Le code partagé d'abord: modifier et publier la bibliothèque partagée, puis mettre à jour chaque application, pour garder applications modernes et legacy sur un même schéma.",
+      "Tester contre le vrai système: des tests d'intégration sur un vrai SQL Server attrapent ce que les mocks en mémoire ratent.",
       "Signaler les risques tôt, par écrit, à la personne qui en est responsable."
     ],
     "more": "Mon parcours est sur la page",

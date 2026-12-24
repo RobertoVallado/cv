@@ -57,13 +57,13 @@ def load_resume(yaml_path: str) -> dict:
         raise
 
 
-FR_NBSP_PUNCT = re.compile(r' ([;:!?»])')
+FR_SPACE_PUNCT = re.compile(r'[ \u00a0]+([;:!?])')
 
 
 def fr_typography(value):
-    """French typography: non-breaking space before ; : ! ? so they never start a line."""
+    """No space before ; : ! ? in French text, same punctuation style as the English CV."""
     if isinstance(value, str):
-        return FR_NBSP_PUNCT.sub('\u00a0\\1', value)
+        return FR_SPACE_PUNCT.sub('\\1', value)
     if isinstance(value, list):
         return [fr_typography(v) for v in value]
     if isinstance(value, dict):

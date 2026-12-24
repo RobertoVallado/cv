@@ -19,9 +19,9 @@ personal-statement: |
 personal-statement-fr: |
   Développeur full-stack .NET, six ans d'expérience en production avec C#, ASP.NET Core,
   Blazor, Angular et SQL Server. Je conçois des logiciels sécuritaires par défaut et faciles
-  à maintenir : pipelines propres, dépendances maîtrisées et correctifs faits une fois pour
+  à maintenir: pipelines propres, dépendances maîtrisées et correctifs faits une fois pour
   toutes les équipes. Actuellement sur une plateforme de microservices .NET 9 chez un
-  fabricant dentaire ; auparavant chez SSM Innovation Centre, où j'ai assuré la direction
+  fabricant dentaire; auparavant chez SSM Innovation Centre, où j'ai assuré la direction
   technique de l'équipe. Chercheur bug bounty actif. Travaille en français, en anglais, en
   espagnol et en portugais.
 
@@ -101,13 +101,13 @@ work:
   - Standardisation du versioning dans les pipelines Azure DevOps de 27 repos
     (GitVersion, numéros de build toujours croissants, versions de packages NuGet sûres).
   - Réécriture d'une requête lente à partir de ses plans d'exécution, avec 99 % de lectures
-    de tables en moins et une page deux fois plus rapide ; rédaction du guide de profiling
+    de tables en moins et une page deux fois plus rapide; rédaction du guide de profiling
     dotTrace de l'équipe.
   - Création d'une suite de tests d'intégration Testcontainers (SQL Server dans Docker)
     dont les 49 tests ont révélé un vrai bug dans une vue SQL.
   - Correction des dépendances vulnérables, dont une CVE critique transitive.
   - Revue des spécifications par rapport au code avant le développement et signalement des
-    risques de conformité et de données à leurs responsables ; rédaction du guide système et
+    risques de conformité et de données à leurs responsables; rédaction du guide système et
     de la carte des 43 repos utilisés pour l'intégration de l'équipe.
 
 - name: SSM Innovation Centre
@@ -144,7 +144,7 @@ work:
     joined in 2021 through a co-op placement and was promoted twice.
   highlights-fr:
   - Développement de fonctionnalités et de correctifs dans une large base de code C# /
-    .NET, Angular et SQL Server ; arrivé en 2021 dans le cadre d'un stage coopératif, deux
+    .NET, Angular et SQL Server; arrivé en 2021 dans le cadre d'un stage coopératif, deux
     promotions.
 
 - name: Bugcrowd
