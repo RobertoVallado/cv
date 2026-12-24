@@ -94,21 +94,21 @@ work:
   highlights-fr:
   - Livraison de fonctionnalités de bout en bout sur une plateforme de microservices .NET 9
     (ASP.NET Core, Blazor WebAssembly, MediatR, EF Core, SQL Server, RabbitMQ) et sur un
-    système de commandes patrimonial .NET Framework 4.8 / WCF.
+    système de commandes legacy .NET Framework 4.8 / WCF.
   - Livraison des changements de modèle de données via la bibliothèque NuGet partagée
-    (mappages EF Core / EF6), gardant applications modernes et patrimoniales sur un même
+    (mappings EF Core / EF6), gardant applications modernes et legacy sur un même
     schéma.
-  - Standardisation du versionnage dans les pipelines Azure DevOps de 27 dépôts
-    (GitVersion, numéros de build toujours croissants, versions de paquets NuGet sûres).
+  - Standardisation du versioning dans les pipelines Azure DevOps de 27 repos
+    (GitVersion, numéros de build toujours croissants, versions de packages NuGet sûres).
   - Réécriture d'une requête lente à partir de ses plans d'exécution, avec 99 % de lectures
-    de tables en moins et une page deux fois plus rapide ; rédaction du guide de profilage
+    de tables en moins et une page deux fois plus rapide ; rédaction du guide de profiling
     dotTrace de l'équipe.
   - Création d'une suite de tests d'intégration Testcontainers (SQL Server dans Docker)
-    dont les 49 tests ont révélé un vrai bogue dans une vue SQL.
+    dont les 49 tests ont révélé un vrai bug dans une vue SQL.
   - Correction des dépendances vulnérables, dont une CVE critique transitive.
   - Revue des spécifications par rapport au code avant le développement et signalement des
     risques de conformité et de données à leurs responsables ; rédaction du guide système et
-    de la carte des 43 dépôts utilisés pour l'intégration de l'équipe.
+    de la carte des 43 repos utilisés pour l'intégration de l'équipe.
 
 - name: SSM Innovation Centre
   position: Intermediate Software Developer
@@ -128,7 +128,7 @@ work:
   - Direction technique de l'équipe (décisions d'architecture, normes de code et livraison
     sur plusieurs projets en parallèle) et mentorat de quatre développeurs.
   - Mise en place d'un pipeline SBOM qui audite toutes les dépendances tierces et signale
-    les paquets vulnérables avant la mise en production.
+    les packages vulnérables avant la mise en production.
   - Conception de middlewares ASP.NET Core et de tables d'audit pilotées par attributs qui
     tracent les actions sensibles des utilisateurs entre les services.
   - Responsable du CI/CD et de la stratégie de tests sans équipe QA ni DevOps dédiée, avec
@@ -217,7 +217,7 @@ skills:
   - Azure DevOps Pipelines
   - Docker Compose
   - GitVersion
-  - Paquets NuGet
+  - Packages NuGet
   - Serilog
   - Sentry
   - dotTrace
@@ -245,14 +245,14 @@ skills:
 achievements:
   - text: Built an SBOM pipeline that flagged vulnerable packages before release, and
       remediated a critical transitive CVE in my current role.
-    text-fr: Mise en place d'un pipeline SBOM qui signale les paquets vulnérables avant la
+    text-fr: Mise en place d'un pipeline SBOM qui signale les packages vulnérables avant la
       mise en production, et correction d'une CVE critique transitive dans mon poste actuel.
   - text: Cut a slow production query's table reads by 99% and made its page twice as fast,
       working from SQL Server execution plans.
     text-fr: Réduction de 99 % des lectures de tables d'une requête lente en production, pour
       une page deux fois plus rapide, à partir des plans d'exécution SQL Server.
   - text: Standardized versioning across 27 repositories' Azure DevOps pipelines.
-    text-fr: Standardisation du versionnage dans les pipelines Azure DevOps de 27 dépôts.
+    text-fr: Standardisation du versioning dans les pipelines Azure DevOps de 27 repos.
 
 awards: []
 
