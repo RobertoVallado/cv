@@ -176,7 +176,7 @@
   <div class="content-wrapper">
     <header bind:this={header}>
       <div class="tab active-tab" aria-hidden="true">
-        <i class="{tabName.endsWith('.yml') ? 'fa-solid fa-gear yml' : 'fa-brands fa-markdown'}"></i>{tabName}
+        {#if !tabName.endsWith('.yml')}<i class="fa-brands fa-markdown"></i>{/if}{tabName}
       </div>
       <div class="header-spacer"></div>
       <div class="nav-links">
