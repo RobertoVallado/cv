@@ -43,7 +43,7 @@
     const visible = main && main.scrollHeight > 0 && getComputedStyle(main).overflowY !== 'visible'
       ? main.clientHeight
       : window.innerHeight;
-    const count = Math.min(40, Math.max(3, Math.floor((visible - end) / LINE)));
+    const count = Math.min(40, Math.max(0, Math.floor((visible - end) / LINE)));
     tildes = Array.from({ length: count }, (_, i) => end + 8 + i * LINE);
   }
 

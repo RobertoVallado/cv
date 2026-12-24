@@ -231,5 +231,10 @@
       border-color: var(--primary-darker);
       color: var(--text-color-bright);
     }
+    @media (max-width: 768px) {
+      min-width: 44px;
+      min-height: 36px;
+      font-size: 0.8rem;
+    }
   }
 </style>

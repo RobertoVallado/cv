@@ -4,7 +4,7 @@
   const { work } = data;
 
   const formatDate = (d: string) => {
-    if (!d || d === 'Present') return $t('experience.current');
+    if (!d || d === 'Present') return $t('experience.present');
     const [year, month] = d.split('-');
     const months = {
       en: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],

@@ -31,12 +31,10 @@
 
 <div class="some-text">
   <p>
-    {$t('contact.learn_more')} <a href="/intro">{$t('contact.intro_page')}</a>
-    {$t('contact.browse')}
+    {$t('contact.learn_more')} <a href="/intro">{$t('contact.intro_page')}</a>{$t('contact.browse')}
     <a href="/skills">{$t('contact.skills_page')}</a>,
-    <a href="/experience">{$t('contact.experience_page')}</a> {$t('achievements.and') || 'and'}
-    <a href="/achievements">{$t('contact.achievements_page')}</a>
-    {$t('contact.fit')}
+    <a href="/experience">{$t('contact.experience_page')}</a> {$t('contact.and')}
+    <a href="/achievements">{$t('contact.achievements_page')}</a>{$t('contact.fit')}
   </p>
   <p>
     {$t('contact.pdf')} <a href="/download">{$t('contact.here')}</a>.
