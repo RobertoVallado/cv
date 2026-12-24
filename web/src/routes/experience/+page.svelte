@@ -59,7 +59,7 @@
 <div class="page-nav">
   <a href="/intro"        class="no-underline"><button class="big-btn"><i class="fa-solid fa-address-card"></i>{$t('nav.intro')}</button></a>
   <a href="/skills"       class="no-underline"><button class="big-btn"><i class="fa-solid fa-code"></i>{$t('nav.skills')}</button></a>
-  <a href="/achievements" class="no-underline"><button class="big-btn"><i class="fa-solid fa-star"></i>{$t('nav.achievements')}</button></a>
+  <a href="/achievements" class="no-underline"><button class="big-btn">{$t('nav.achievements')}</button></a>
   <a href="/contact"      class="no-underline"><button class="big-btn"><i class="fa-solid fa-paper-plane"></i>{$t('nav.contact')}</button></a>
 </div>
 

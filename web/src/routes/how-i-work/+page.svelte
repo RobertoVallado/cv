@@ -7,7 +7,7 @@
     { key: 'nav.intro',        url: '/intro',        icon: 'fa-address-card' },
     { key: 'nav.experience',   url: '/experience',   icon: 'fa-briefcase' },
     { key: 'nav.skills',       url: '/skills',       icon: 'fa-code' },
-    { key: 'nav.achievements', url: '/achievements', icon: 'fa-star' },
+    { key: 'nav.achievements', url: '/achievements', icon: '' },
   ];
 </script>
 
@@ -39,7 +39,7 @@
 <div class="other-pages">
   {#each navLinks as { key, url, icon }}
     <a href={url} class="no-underline">
-      <button class="big-btn"><i class="fa-solid {icon}"></i>{$t(key)}</button>
+      <button class="big-btn">{#if icon}<i class="fa-solid {icon}"></i>{/if}{$t(key)}</button>
     </a>
   {/each}
 </div>
