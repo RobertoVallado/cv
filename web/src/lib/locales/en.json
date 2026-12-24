@@ -9,7 +9,8 @@
     "download": "Download CV",
     "send_message": "Send me a message",
     "view_source": "View CV source on GitHub",
-    "how_i_work": "How I work"
+    "how_i_work": "How I work",
+    "forked_from": "Forked from"
   },
   "intro": {
     "page_title": "Roberto Vallado | Full-Stack .NET Developer | Application Security",

@@ -151,11 +151,6 @@
           {/each}
         </ul>
       </nav>
-      <a href="/download" class="no-underline">
-        <button class="download-btn">
-          <i class="fa-solid fa-file-arrow-down"></i>{$t('nav.download')}
-        </button>
-      </a>
       <a class="view-code-link" href="https://github.com/RobertoVallado/cv" target="_blank" rel="nofollow">
         {$t('nav.view_source')}
       </a>
@@ -169,6 +164,8 @@
       <small class="license">
         <a href="https://github.com/RobertoVallado/cv">RobertoVallado/cv</a>
         &mdash; MIT &copy; 2025
+        <br>
+        {$t('nav.forked_from')} <a href="https://github.com/Lissy93/cv" target="_blank" rel="noopener">Lissy93/cv</a>
       </small>
     </div>
   </aside>
