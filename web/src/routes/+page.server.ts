@@ -6,5 +6,8 @@ import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = () => {
   const yamlText = readFileSync(resolve(process.cwd(), '..', 'resume.yml'), 'utf-8');
-  return yaml.load(yamlText) as Record<string, any>;
+  const data = yaml.load(yamlText) as Record<string, any>;
+  // the email is only revealed on the contact page, so it stays out of page data
+  if (data.basics) delete data.basics.email;
+  return data;
 };

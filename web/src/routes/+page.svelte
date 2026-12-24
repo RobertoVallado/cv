@@ -35,7 +35,6 @@
 	<section class="basics">
     <h1>{data.basics.name}</h1>
 		<div class="contacts">
-			<p>{data.basics.email}</p>
 			<p><a href={data.basics.url}>{makeUrlretty(data.basics.url)}</a></p>
 			<p>{data.basics.location.address}</p>
 		</div>

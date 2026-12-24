@@ -6,5 +6,7 @@ import type { LayoutServerLoad } from './$types';
 export const load: LayoutServerLoad = () => {
   const yamlText = readFileSync(resolve(process.cwd(), '..', 'resume.yml'), 'utf-8');
   const data = (yaml.load(yamlText) as any) || {};
-  return { basics: data.basics || {} };
+  // the email is only revealed on the contact page, so it stays out of page data
+  const { email: _email, ...basics } = data.basics || {};
+  return { basics };
 };

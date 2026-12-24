@@ -1,9 +1,11 @@
 <script lang="ts">
   import { t } from '$lib/i18n';
-  let emailVisible = false;
+  // assembled only on click, so the address never appears as plain text in the page or its code
+  const parts = ['contact', 'robertovallado', 'dev'];
+  let email = '';
   const revealEmail = () => {
-    emailVisible = true;
-    navigator.clipboard.writeText('contact@robertovallado.dev');
+    email = `${parts[0]}@${parts[1]}.${parts[2]}`;
+    navigator.clipboard?.writeText(email).catch(() => {});
   };
 </script>
 
@@ -17,8 +19,8 @@
 <p>{$t('contact.intro')}</p>
 <p>
   {$t('contact.email_label')}
-  {#if emailVisible}
-    <a href="mailto:contact@robertovallado.dev">contact@robertovallado.dev</a>
+  {#if email}
+    <a href={`mailto:${email}`}>{email}</a>
   {:else}
     <button on:click={revealEmail} class="small-btn no-float" title={$t('contact.reveal')}>
       {$t('contact.reveal')}

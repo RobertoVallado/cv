@@ -79,7 +79,6 @@
     '@type': 'Person',
     name: data.basics.name,
     jobTitle: data.basics.headline,
-    email: data.basics.email,
     url: SITE_URL,
     sameAs: [data.basics.url, data.basics.linkedin].filter(Boolean),
     address: {
