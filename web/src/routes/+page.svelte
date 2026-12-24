@@ -127,7 +127,6 @@
 		</ul>
 		<a href="/achievements">
 			<button class="small-btn">
-				<i class="nav-icon fa-solid fa-star"></i>
 				{$t('home.view_achievements')}
 				<i class="fa-solid fa-arrow-right"></i>
 			</button>
