@@ -24,7 +24,7 @@
 
 <svelte:head>
   <title>{$t('experience.page_title')}</title>
-  <meta name="description" content="Work history of Roberto Vallado: full-stack .NET development on microservice platforms, technical leadership, and bug bounty research. Québec, Canada.">
+  <meta name="description" content="Work history of Roberto Vallado: full-stack .NET development on microservice platforms, mentoring, and bug bounty research. Québec, Canada.">
 </svelte:head>
 
 <h1>{$t('experience.h1')}</h1>

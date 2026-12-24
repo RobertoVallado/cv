@@ -19,7 +19,7 @@
     "p0": "Depuis six ans, je livre des logiciels en production avec C#, ASP.NET Core, Blazor, Angular et SQL Server, des fonctionnalités jusqu'aux pipelines qui les déploient. Je travaille aujourd'hui sur une plateforme de microservices .NET 9 chez un fabricant dentaire (applications Blazor, packages NuGet partagés, événements RabbitMQ, Keycloak, Azure DevOps), en parallèle d'un système legacy .NET Framework / WCF qui fait encore tourner une partie des opérations.",
     "p1": "L'essentiel de mon impact vient du travail dont toute l'équipe dépend. Quand le même problème apparaît dans plusieurs applications, je cherche la cause commune et je la corrige une seule fois, dans la bibliothèque partagée ou le pipeline, puis je mesure le résultat et je le documente pour que d'autres puissent le refaire. C'est ainsi qu'une requête lente a perdu 99 % de ses lectures de tables, et que 27 repos ont maintenant des numéros de build toujours croissants.",
     "p2": "La sécurité fait partie du travail, pas d'un à-côté. Je vérifie les permissions côté serveur, je contrôle l'appartenance de chaque fichier demandé et je garde le contrôle de ce que nos dépendances apportent. Chez SSM Innovation Centre, j'ai mis en place un pipeline SBOM et des pistes d'audit pour la conformité. Je signale des vulnérabilités sur Bugcrowd, je détiens une AEC en développement d'applications sécuritaires du Cégep Limoilou et je poursuis un DEC en techniques de l'informatique (gestion de réseaux) ainsi que le CCNA.",
-    "p3": "Chez SSM, j'ai aussi assuré la direction technique de l'équipe: décisions d'architecture, normes de code et livraison sur plusieurs projets en parallèle, mentorat de quatre développeurs, et responsabilité du CI/CD et des tests sans équipe QA ni DevOps dédiée. En parallèle, j'ai enseigné pendant un an le développement d'applications web et d'affaires au Collège Sault. Basé à Québec; je travaille en français, en anglais, en espagnol et en portugais."
+    "p3": "Chez SSM, j'ai aussi contribué aux décisions d'architecture et aux normes de code sur plusieurs projets en parallèle, fait du mentorat auprès de quatre développeurs et pris en charge le CI/CD et les tests sans équipe QA ni DevOps dédiée. En parallèle, j'ai enseigné pendant un an le développement d'applications web et d'affaires au Collège Sault. Basé à Québec; je travaille en français, en anglais, en espagnol et en portugais."
   },
   "experience": {
     "page_title": "Roberto Vallado | CV | Expérience",
@@ -89,7 +89,7 @@
         "source": ""
       },
       {
-        "stat": "Direction technique de l'équipe de développement chez SSM Innovation Centre (architecture, normes de code, CI/CD) et mentorat de quatre développeurs",
+        "stat": "Mentorat de quatre développeurs chez SSM Innovation Centre et contribution à l'architecture, aux normes de code et au CI/CD",
         "source": ""
       },
       {

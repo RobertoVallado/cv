@@ -13,16 +13,16 @@ personal-statement: |
   Blazor, Angular and SQL Server. I build software that is secure by default and easy to
   maintain: clean pipelines, dependencies I can account for, and fixes made once for every
   team. Currently on a .NET 9 microservice platform at a dental manufacturer; previously at
-  SSM Innovation Centre, where I led the team's technical direction. Active bug bounty
-  researcher. Works in English, French, Spanish and Portuguese.
+  SSM Innovation Centre, where I mentored four developers and owned CI/CD and testing.
+  Active bug bounty researcher. Works in English, French, Spanish and Portuguese.
 
 personal-statement-fr: |
   Développeur full-stack .NET, six ans d'expérience en production avec C#, ASP.NET Core,
   Blazor, Angular et SQL Server. Je conçois des logiciels sécuritaires par défaut et faciles
   à maintenir: pipelines propres, dépendances maîtrisées et correctifs faits une fois pour
   toutes les équipes. Actuellement sur une plateforme de microservices .NET 9 chez un
-  fabricant dentaire; auparavant chez SSM Innovation Centre, où j'ai assuré la direction
-  technique de l'équipe. Chercheur bug bounty actif. Travaille en français, en anglais, en
+  fabricant dentaire; auparavant chez SSM Innovation Centre, où j'ai fait du mentorat auprès
+  de quatre développeurs et pris en charge le CI/CD et les tests. Chercheur bug bounty actif. Travaille en français, en anglais, en
   espagnol et en portugais.
 
 extra-links:
@@ -116,8 +116,8 @@ work:
   startDate: 2023-06
   endDate: 2026-06
   highlights:
-  - Led technical direction for the team, covering architecture decisions, code standards
-    and delivery across concurrent projects, and mentored four developers.
+  - Contributed to architecture decisions and code standards across concurrent projects,
+    and mentored four developers.
   - Built an SBOM pipeline that audited every third-party dependency and flagged vulnerable
     packages before release.
   - Designed ASP.NET Core middleware and attribute-driven audit tables that record
@@ -125,8 +125,8 @@ work:
   - Owned CI/CD and test strategy without dedicated QA or DevOps staff, and cut xUnit
     integration test time by 20%.
   highlights-fr:
-  - Direction technique de l'équipe (décisions d'architecture, normes de code et livraison
-    sur plusieurs projets en parallèle) et mentorat de quatre développeurs.
+  - Contribution aux décisions d'architecture et aux normes de code sur plusieurs projets en
+    parallèle, et mentorat de quatre développeurs.
   - Mise en place d'un pipeline SBOM qui audite toutes les dépendances tierces et signale
     les packages vulnérables avant la mise en production.
   - Conception de middlewares ASP.NET Core et de tables d'audit pilotées par attributs qui
